@@ -55,3 +55,12 @@ export const fieldCppType = (f: StructField) => (f.type == '指標' ? `${f.to ??
 
 /** 欄位一開始的值：數字是 0，文字是空的 */
 export const fieldInit = (f: StructField) => (f.type == '指標' ? null : f.type == '文字' ? '' : 0);
+
+/**
+ * stack、queue 裝指標（例如樹的 BFS 用 queue<Node*>）：裝什麼記成「Node*」。
+ * 是的話回傳指到的 struct 名稱（Node），不是回傳 null
+ */
+export const ptrElem = (init: string | undefined): string | null => {
+  const m = /^(.+)\*$/.exec(init?.trim() ?? '');
+  return m && current.some(s => s.name == m[1]) ? m[1] : null;
+};

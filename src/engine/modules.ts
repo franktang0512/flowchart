@@ -8,12 +8,14 @@ import { t } from '../i18n';
 import { getTarget, isPython } from '../target';
 import type { Diagram } from './diagram';
 import type { VarType } from './structure';
-import { findStruct, isPair } from './structs';
+import { findStruct, isPair, ptrElem } from './structs';
 
 export interface ParamInfo {
   name: string;
-  /** 參數的型別：學生跟變數表的變數一樣自己決定（三種語言都一樣） */
-  type: '數字' | '文字';
+  /** 參數的型別：學生跟變數表的變數一樣自己決定（三種語言都一樣）；C++ 還可以是指標（例如走樹的 Node* p） */
+  type: '數字' | '文字' | '指標';
+  /** 指標參數指到哪一種 struct（Node* 的 Node） */
+  to?: string;
   /** C++：數字是 float（小數）；沒有就是 int（整數）。Scratch、Blockly 不分 */
   float?: boolean;
   /** C++：數字是 long long（很大的整數） */
@@ -69,6 +71,9 @@ export interface LocalVar {
  */
 export const cppType = (type: '數字' | '文字', float?: boolean, long?: boolean) => (type == '文字' ? 'string' : float ? 'float' : long ? 'long long' : 'int');
 
+/** 參數的 C++ 型別：int、string…，指標參數是 Node* */
+export const paramCppType = (p: ParamInfo) => (p.type == '指標' ? `${p.to ?? ''}*` : cppType(p.type, p.float, p.long));
+
 /**
  * C++ char 變數的初始值：'a'、"a" 或 a 都是 a；沒填是空白（' '）。不是一個字回傳 null
  */
@@ -89,7 +94,7 @@ export function mapParts(init: string | undefined): { key: string; value: string
 }
 
 /** 容器裡裝的東西（變數表「初始值」欄選的）→ C++ 的型別：int、long long、float、string，或 struct 的名稱（map 是值的型別） */
-export const elemCppType = (init: string | undefined): string => (init?.includes('→') ? elemCppType(mapParts(init).value) : findStruct(init) ? init!
+export const elemCppType = (init: string | undefined): string => (init?.includes('→') ? elemCppType(mapParts(init).value) : findStruct(init) || ptrElem(init) ? init!
   : init == '文字' ? 'string' : init == '小數' ? 'float' : init == '長整數' ? 'long long' : 'int');
 
 /** map 的鍵的 C++ 型別 */

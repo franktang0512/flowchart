@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜二元搜尋樹：放進去、找找看",
+  "question": "二元搜尋樹（BST）是一種二元樹：每個節點左邊的數字都比它小，右邊的都比它大。\n把數字照順序一個一個放進去（第一個是根）：從根開始比，比較小往左走、比較大往右走，走到沒有節點的地方就放在那裡。\n找一個數字也一樣：從根開始比，比較小往左、比較大往右，直到找到，或走到沒有節點（找不到）。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的整數，照順序放進 BST。再輸入 m，接著輸入 m 個要找的數字。\n每個要找的數字輸出一行：找到的話輸出它在第幾層（根是第 1 層），找不到輸出 Not found!",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n50 30 70 20 40 60 80\n4\n60 50 45 20",
+      "output": "3\n1\nNot found!\n3",
+      "note": "50 是根；30、70 在第 2 層；20、40、60、80 在第 3 層"
+    },
+    {
+      "input": "5\n1 2 3 4 5\n3\n5 1 0",
+      "output": "5\n1\nNot found!",
+      "note": "一直比較大，全部往右排成一條"
+    },
+    {
+      "input": "1\n42\n2\n42 7",
+      "output": "1\nNot found!",
+      "note": "只有根"
+    }
+  ],
+  "en": {
+    "title": "Basics | Binary search tree: insert and find",
+    "question": "A binary search tree (BST) is a binary tree where everything to the left of a node is smaller than it, and everything to the right is bigger.\nPut the numbers in one by one, in order (the first one is the root): start at the root; if the new number is smaller go left, if bigger go right; when there is no node there, put it there.\nFinding works the same way: start at the root, go left if smaller, right if bigger, until you find it or there is no node (not found).\nFirst input n (at most 20), then n different whole numbers to put in the BST in order. Then input m, then m numbers to find.\nFor each number to find, output one line: the level it is on (the root is level 1), or Not found! if it is not there.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n50 30 70 20 40 60 80\n4\n60 50 45 20",
+        "output": "3\n1\nNot found!\n3",
+        "note": "50 is the root; 30 and 70 are on level 2; 20, 40, 60, 80 are on level 3"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n3\n5 1 0",
+        "output": "5\n1\nNot found!",
+        "note": "Each one is bigger, so they all go right in one line"
+      },
+      {
+        "input": "1\n42\n2\n42 7",
+        "output": "1\nNot found!",
+        "note": "Only the root"
+      }
+    ]
+  }
+}

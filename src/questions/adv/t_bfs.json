@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜樹的走訪：一層一層（BFS）",
+  "question": "二元搜尋樹（BST）是一種二元樹：每個節點左邊的數字都比它小，右邊的都比它大。把數字照順序一個一個放進去（第一個是根）：從根開始比，比較小往左走、比較大往右走，走到沒有節點的地方就放在那裡。\n一層一層走的走法叫廣度優先（BFS）：先輸出第 1 層（根），再輸出第 2 層、第 3 層……，同一層由左到右。\n提示：用 queue。先把根排進去；每次從最前面拿出一個節點輸出，再把它的左邊、右邊（有的話）排到後面，直到 queue 空了。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的整數，照順序放進 BST。輸出一層一層走的結果，每個數字各輸出一行。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n50 70 30 80 20 60 40",
+      "output": "50\n30\n70\n20\n40\n60\n80",
+      "note": "放進去的順序跟一層一層的順序不一樣"
+    },
+    {
+      "input": "5\n3 1 4 5 2",
+      "output": "3\n1\n4\n2\n5",
+      "note": "2 在第 3 層的左邊"
+    },
+    {
+      "input": "7\n5 8 2 9 1 7 3",
+      "output": "5\n2\n8\n1\n3\n7\n9",
+      "note": ""
+    }
+  ],
+  "en": {
+    "title": "Basics | Tree traversal: level by level (BFS)",
+    "question": "A binary search tree (BST) is a binary tree where everything to the left of a node is smaller than it, and everything to the right is bigger. Put the numbers in one by one, in order (the first one is the root): start at the root; if the new number is smaller go left, if bigger go right; when there is no node there, put it there.\nGoing level by level is breadth-first search (BFS): output level 1 (the root), then level 2, level 3, and so on, left to right in each level.\nHint: use a queue. Put the root in first. Each time, take the node at the front, output it, then put its left and right (if they exist) at the back, until the queue is empty.\nFirst input n (at most 20), then n different whole numbers to put in the BST in order. Output the level-by-level order, one number per line.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n50 70 30 80 20 60 40",
+        "output": "50\n30\n70\n20\n40\n60\n80",
+        "note": "The order they go in is not the level order"
+      },
+      {
+        "input": "5\n3 1 4 5 2",
+        "output": "3\n1\n4\n2\n5",
+        "note": "2 is on the left of level 3"
+      },
+      {
+        "input": "7\n5 8 2 9 1 7 3",
+        "output": "5\n2\n8\n1\n3\n7\n9",
+        "note": ""
+      }
+    ]
+  }
+}

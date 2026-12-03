@@ -18,7 +18,7 @@ import { connectorState, createConnectors } from './engine/connector';
 import { buildRun, createVarStore, FlowError, shadowLabel, typeLists, withParams, type RunResult, type VarStore } from './engine/decoder';
 import { canvasPoint, Diagram, type DiagramHooks } from './engine/diagram';
 import type { FromBlocks } from './engine/fromBlockly';
-import { callText, cppNameProblem, cppType, pyTypeName, GLOBAL_PREFIX, isName, parseCall, renameFieldInText, renameInText, splitId, typeLabel, usesField, usesName, type LocalVar, type ModuleInfo, type ModuleSource, type ParamInfo } from './engine/modules';
+import { callText, cppNameProblem, cppType, paramCppType, pyTypeName, GLOBAL_PREFIX, isName, parseCall, renameFieldInText, renameInText, splitId, typeLabel, usesField, usesName, type LocalVar, type ModuleInfo, type ModuleSource, type ParamInfo } from './engine/modules';
 import { buildFlowchart } from './engine/toFlowchart';
 import { addMainNode, editDialogFor, editMainNode } from './nodeActions';
 import { allowedVarTypes, EMPTY_QUESTION, loadQuestion, questionIn, type Question } from './questions';
@@ -348,7 +348,8 @@ export function App() {
       const float = 'float' in patch ? patch.float : p.float;
       const long = 'long' in patch ? patch.long : p.long;
       const desc = patch.desc ?? p.desc;
-      return { name, type, ...(type == '數字' && float ? { float: true } : {}), ...(type == '數字' && long ? { long: true } : {}), ...(desc ? { desc } : {}) };
+      const to = 'to' in patch ? patch.to : p.to;
+      return { name, type, ...(type == '數字' && float ? { float: true } : {}), ...(type == '數字' && long ? { long: true } : {}), ...(type == '指標' && to ? { to } : {}), ...(desc ? { desc } : {}) };
     });
     setModules(modulesRef.current.map(x => (x.id == m.id ? { ...x, info: { ...x.info, params } } : x)));
     currentDiagram().draw();
@@ -997,7 +998,10 @@ export function App() {
     replaceModules((work.modules ?? []).map(m => ({
       info: {
         name: String(m.name ?? ''),
-        params: (m.params ?? []).map(p => ({ name: String(p.name ?? ''), type: p.type == '文字' ? '文字' : '數字', ...(p.float && p.type != '文字' ? { float: true } : {}), ...(p.long && p.type != '文字' ? { long: true } : {}), ...(p.desc ? { desc: String(p.desc) } : {}) })),
+        // 指標參數（Node* p）：記著指到哪一種 struct
+        params: (m.params ?? []).map(p => (p.type == '指標'
+          ? { name: String(p.name ?? ''), type: '指標' as const, to: String(p.to ?? ''), ...(p.desc ? { desc: String(p.desc) } : {}) }
+          : { name: String(p.name ?? ''), type: p.type == '文字' ? '文字' as const : '數字' as const, ...(p.float && p.type != '文字' ? { float: true } : {}), ...(p.long && p.type != '文字' ? { long: true } : {}), ...(p.desc ? { desc: String(p.desc) } : {}) })),
         ...(m.returns == '數字' || m.returns == '文字' ? { returns: m.returns } : {}),
         ...(m.returns == '數字' && m.returnsFloat ? { returnsFloat: true } : {}),
         ...(m.returns == '數字' && m.returnsLong ? { returnsLong: true } : {}),
@@ -1277,7 +1281,7 @@ export function App() {
                 <div className="module_bar">
                   <span>
                     {t('定義', 'Define')} <b>{m.info.name}</b>
-                    {m.info.params.length > 0 && <>（{t('參數：', 'parameters: ')}{m.info.params.map(p => `${p.name}${isPython() ? `［${pyTypeName(p.type, p.float)}］` : getTarget() == 'cpp' ? `［${cppType(p.type, p.float, p.long)}］` : p.type == '文字' ? t('［文字］', ' [text]') : ''}`).join('、')}）</>}
+                    {m.info.params.length > 0 && <>（{t('參數：', 'parameters: ')}{m.info.params.map(p => `${p.name}${isPython() ? `［${pyTypeName(p.type, p.float)}］` : getTarget() == 'cpp' ? `［${paramCppType(p)}］` : p.type == '文字' ? t('［文字］', ' [text]') : ''}`).join('、')}）</>}
                     {m.info.returns && <>{t('，回傳', ', returns ')}{isPython() ? ' ' + pyTypeName(m.info.returns, m.info.returnsFloat) : getTarget() == 'cpp' ? ' ' + cppType(m.info.returns, m.info.returnsFloat, m.info.returnsLong) : m.info.returns == '文字' ? t('文字', 'text') : t('數字', 'a number')}</>}
                   </span>
                   <span className="muted">{t('從「開始」做到「結束」，做完回到執行它的地方', 'Runs from Start to End, then goes back to where it was run')}</span>
@@ -1323,7 +1327,7 @@ export function App() {
           onWhich={n => { setWhich(n); runCase(n); }}
           cases={cases}
           varNames={[...vars.filter(v => v.name.trim()).map(runName), ...forLoopVars(main.nodes)]}
-          kinds={Object.fromEntries([...vars.map(v => ({ ...v, name: runName(v) })), ...modules.flatMap(m => m.info.locals ?? [])].filter(v => ['堆疊', '佇列', '陣列', '集合', '對應表', '優先佇列', '優先佇列小', '指標', '指標的指標'].includes(v.type)).map(v => [v.name.trim(), v.type]))}
+          kinds={Object.fromEntries([...vars.map(v => ({ ...v, name: runName(v) })), ...modules.flatMap(m => m.info.locals ?? []), ...modules.flatMap(m => m.info.params.filter(p => p.type == '指標'))].filter(v => ['堆疊', '佇列', '陣列', '集合', '對應表', '優先佇列', '優先佇列小', '指標', '指標的指標'].includes(v.type)).map(v => [v.name.trim(), v.type]))}
           sheetName={modules.length ? sheetLabel(nowAt.sheet) : ''}
           moduleVars={modules.map((m, k) => ({
             sheet: k + 1,

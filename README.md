@@ -47,7 +47,7 @@
 | 課程 | 學習目標 | 內容 |
 | --- | --- | --- |
 | 生活中的解題 | 都可以 | 輸入輸出、判斷、迴圈、讀到結束為止（-1；C++、Python 還有讀到檔案結束）、清單、字串和二維陣列（只有 C++、Python）、排序、搜尋 |
-| 生活中的演算法 | C++ | 指標與 linked list、stack、queue、遞迴、樹、圖、排序（選擇、插入、函式庫）、搜尋、時間複雜度、窮舉、貪心、動態規劃 |
+| 生活中的演算法 | C++ | 指標與 linked list、stack、queue、遞迴、樹（二元搜尋樹、DFS、BFS，array 和指標兩種解答）、圖、排序（選擇、插入、函式庫）、搜尋、時間複雜度、窮舉、貪心、動態規劃 |
 | 生活中的演算法（Python） | Python | stack、queue、排序、搜尋、窮舉、貪心、動態規劃、樹、圖（題目改成 Python 的說法、輸入照行排） |
 | 清單 | Scratch、Blockly | 清單的操作、清單搭配迴圈、插入刪除、文字 |
 | 信義國中 114 上學期、暖暖高中、113 上學期、題庫 | 都可以 | 各學校的課程題目 |
@@ -88,7 +88,7 @@
 | `map` | 選「鍵 → 值」的型別；`m[k] = v`、`m[k]`、`erase`、`clear`、`count(k)`；讀還沒有的鍵會先放 0 |
 | `struct` | 在變數表上面定義（欄位 int / float / string）；初始值可以填每個欄位；容器都可以裝（`set`、`priority_queue` 除外） |
 | `pair` | `pair<int,int>`、`pair<long long,int>`、`pair<int,string>`、`pair<string,int>`、`pair<float,int>`；用 `p.first`、`p.second` |
-| 指標 | `int*`、`int**`（指到 int 變數，例如 `p = &x`、`*p = 5`、`**pp`），或指到自己定義的 struct：`Node*`、`Node**`（變數表選，一開始是 `nullptr`）；struct 的欄位也可以是指標（`Node* next`）。計算積木選「指標」：「建立新的一筆」選 struct、一格一格填欄位（沒填的放 0、`nullptr`），存成 `p = new Node{x, nullptr}`；「存一個值」存到 `p`、`p->next`、`p->val`、`*pp`、`*p`，可以從「指到」選單選 `nullptr`、`head`、`&x`…；或 `delete p`。算式可以用 `p->val`、`*pp`、`&head`、`&p->next`、`nullptr`、`new Node`、`new Node{x, nullptr}`。執行時 nullptr 用 `->`、delete 過又用、delete 兩次都會說明；第四步列出 new 出來的每一筆（#地址）和指標指到哪裡 |
+| 指標 | `int*`、`int**`（指到 int 變數，例如 `p = &x`、`*p = 5`、`**pp`），或指到自己定義的 struct：`Node*`、`Node**`（變數表選，一開始是 `nullptr`）；struct 的欄位也可以是指標（`Node* next`）。計算積木選「指標」：「建立新的一筆」選 struct、一格一格填欄位（沒填的放 0、`nullptr`），存成 `p = new Node{x, nullptr}`；「存一個值」存到 `p`、`p->next`、`p->val`、`*pp`、`*p`，可以從「指到」選單選 `nullptr`、`head`、`&x`…；或 `delete p`。算式可以用 `p->val`、`*pp`、`&head`、`&p->next`、`nullptr`、`new Node`、`new Node{x, nullptr}`。模組的參數也可以是 `Node*`（例如走樹的 `void inorder(Node* p)`），stack、queue 也可以裝 `Node*`（例如樹的 BFS 用 `queue<Node*>`）。執行時 nullptr 用 `->`、delete 過又用、delete 兩次都會說明；第四步列出 new 出來的每一筆（#地址）和指標指到哪裡 |
 
 勾「全域」的變數宣告在 main 外面，每個模組都用得到（遞迴的 DFS 靠它）。全域變數可以跟 main 的變數同名：main 用自己的，模組用全域的；main 裡要改被蓋住的全域變數，選 `::a（全域）`。
 
@@ -116,7 +116,7 @@
 - 「一直輸入到沒有資料」只能讀進數字、文字變數；要存進 vector，迴圈裡再 `push_back`（`while (cin >> a[i])` 用 for 就好，不做）。
 - `::a` 只能用在全域的數字、文字變數。
 - struct 不能當模組的參數或回傳值、不能巢狀、不能整筆輸出或比大小。
-- 模組的參數只能是數字、文字；要用陣列、圖，請勾成全域變數。
+- 模組的參數只能是數字、文字或指到 struct 的指標（`Node*`）；要用陣列、圖，請勾成全域變數。模組還不能回傳指標。
 - `long long` 超過約 9×10¹⁵ 時，最後幾位會不準。
 - `to_string` 有小數的寫到小數點後 6 位；剛好是整數的 float 會少寫 `.000000`。
 

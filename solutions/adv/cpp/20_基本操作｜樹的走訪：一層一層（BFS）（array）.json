@@ -1,0 +1,1043 @@
+{
+  "app": "flowchart-worksheet",
+  "version": 1,
+  "savedAt": "2026-11-16T00:00:00.000Z",
+  "question": "adv/t_bfs",
+  "questionTitle": "基本操作｜樹的走訪：一層一層（BFS）",
+  "page": 2,
+  "student": {
+    "className": "",
+    "number": "",
+    "name": ""
+  },
+  "step1": {
+    "note": "跟前面一樣放進去；queue 先放根（第 0 個），每次拿出最前面的輸出，再把左邊、右邊（不是 -1 的）排進去",
+    "hint": "n：幾個數字；x：數字；q：等著輸出的節點",
+    "hint2": "一層一層的數字"
+  },
+  "variables": [
+    {
+      "desc": "幾個數字",
+      "name": "n",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "數字",
+      "name": "x",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "第 i 個節點的數字",
+      "name": "val",
+      "type": "陣列",
+      "init": "數字",
+      "size": "20"
+    },
+    {
+      "desc": "第 i 個節點左邊是第幾個（-1 是沒有）",
+      "name": "lc",
+      "type": "陣列",
+      "init": "數字",
+      "size": "20"
+    },
+    {
+      "desc": "第 i 個節點右邊是第幾個（-1 是沒有）",
+      "name": "rc",
+      "type": "陣列",
+      "init": "數字",
+      "size": "20"
+    },
+    {
+      "desc": "現在走到第幾個節點",
+      "name": "cur",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "放好了是 1",
+      "name": "placed",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "等著輸出的節點是第幾個",
+      "name": "q",
+      "type": "佇列",
+      "init": "數字"
+    }
+  ],
+  "flowchart": {
+    "nodes": [
+      {
+        "x": 950,
+        "y": 160,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 n",
+        "figure": "Parallelogram",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 920,
+        "y": 290,
+        "w": 180,
+        "h": 80,
+        "text": "for (int i = 0; i < n; i++)",
+        "figure": "For_Loop",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 950,
+        "y": 420,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 x",
+        "figure": "Parallelogram",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "x": 945,
+        "y": 550,
+        "w": 130,
+        "h": 80,
+        "text": " val[i] 設為 x",
+        "figure": "Rectangle",
+        "variables": [
+          "x",
+          "val"
+        ],
+        "data": ""
+      },
+      {
+        "x": 940,
+        "y": 680,
+        "w": 140,
+        "h": 80,
+        "text": " lc[i] 設為 -1",
+        "figure": "Rectangle",
+        "variables": [
+          "lc"
+        ],
+        "data": ""
+      },
+      {
+        "x": 940,
+        "y": 810,
+        "w": 140,
+        "h": 80,
+        "text": " rc[i] 設為 -1",
+        "figure": "Rectangle",
+        "variables": [
+          "rc"
+        ],
+        "data": ""
+      },
+      {
+        "x": 950,
+        "y": 940,
+        "w": 120,
+        "h": 80,
+        "text": "i > 0",
+        "figure": "Diamond",
+        "variables": []
+      },
+      {
+        "x": 470,
+        "y": 1070,
+        "w": 120,
+        "h": 80,
+        "text": " cur 設為 0",
+        "figure": "Rectangle",
+        "variables": [
+          "cur"
+        ],
+        "data": ""
+      },
+      {
+        "x": 460,
+        "y": 1200,
+        "w": 140,
+        "h": 80,
+        "text": " placed 設為 0",
+        "figure": "Rectangle",
+        "variables": [
+          "placed"
+        ],
+        "data": ""
+      },
+      {
+        "x": 450,
+        "y": 1330,
+        "w": 160,
+        "h": 80,
+        "text": "placed = 1",
+        "figure": "While_Loop",
+        "variables": [
+          "placed"
+        ]
+      },
+      {
+        "x": 440,
+        "y": 1460,
+        "w": 180,
+        "h": 80,
+        "text": "x < val[cur]",
+        "figure": "Diamond",
+        "variables": [
+          "x",
+          "val",
+          "cur"
+        ]
+      },
+      {
+        "x": 235,
+        "y": 1590,
+        "w": 170,
+        "h": 80,
+        "text": "lc[cur] = -1",
+        "figure": "Diamond",
+        "variables": [
+          "lc",
+          "cur"
+        ]
+      },
+      {
+        "x": 140,
+        "y": 1720,
+        "w": 150,
+        "h": 80,
+        "text": " lc[cur] 設為 i",
+        "figure": "Rectangle",
+        "variables": [
+          "lc",
+          "cur"
+        ],
+        "data": ""
+      },
+      {
+        "x": 145,
+        "y": 1850,
+        "w": 140,
+        "h": 80,
+        "text": " placed 設為 1",
+        "figure": "Rectangle",
+        "variables": [
+          "placed"
+        ],
+        "data": ""
+      },
+      {
+        "x": 350,
+        "y": 1720,
+        "w": 150,
+        "h": 80,
+        "text": " cur 設為 lc[cur]",
+        "figure": "Rectangle",
+        "variables": [
+          "lc",
+          "cur"
+        ],
+        "data": ""
+      },
+      {
+        "x": 660,
+        "y": 1590,
+        "w": 180,
+        "h": 80,
+        "text": "rc[cur] = -1",
+        "figure": "Diamond",
+        "variables": [
+          "rc",
+          "cur"
+        ]
+      },
+      {
+        "x": 565,
+        "y": 1720,
+        "w": 150,
+        "h": 80,
+        "text": " rc[cur] 設為 i",
+        "figure": "Rectangle",
+        "variables": [
+          "rc",
+          "cur"
+        ],
+        "data": ""
+      },
+      {
+        "x": 570,
+        "y": 1850,
+        "w": 140,
+        "h": 80,
+        "text": " placed 設為 1",
+        "figure": "Rectangle",
+        "variables": [
+          "placed"
+        ],
+        "data": ""
+      },
+      {
+        "x": 780,
+        "y": 1720,
+        "w": 160,
+        "h": 80,
+        "text": " cur 設為 rc[cur]",
+        "figure": "Rectangle",
+        "variables": [
+          "rc",
+          "cur"
+        ],
+        "data": ""
+      },
+      {
+        "x": 950,
+        "y": 2080,
+        "w": 120,
+        "h": 80,
+        "text": " q 放入 0",
+        "figure": "Rectangle",
+        "variables": [
+          "q"
+        ],
+        "data": ""
+      },
+      {
+        "x": 935,
+        "y": 2210,
+        "w": 150,
+        "h": 80,
+        "text": "q.empty()",
+        "figure": "While_Loop",
+        "variables": [
+          "q"
+        ]
+      },
+      {
+        "x": 925,
+        "y": 2340,
+        "w": 170,
+        "h": 80,
+        "text": " cur 設為 q.front()",
+        "figure": "Rectangle",
+        "variables": [
+          "n",
+          "cur",
+          "q"
+        ],
+        "data": ""
+      },
+      {
+        "x": 950,
+        "y": 2470,
+        "w": 120,
+        "h": 80,
+        "text": " q 取出",
+        "figure": "Rectangle",
+        "variables": [
+          "q"
+        ],
+        "data": ""
+      },
+      {
+        "x": 935,
+        "y": 2600,
+        "w": 150,
+        "h": 80,
+        "text": "輸出 val[cur]",
+        "figure": "Parallelogram",
+        "variables": [
+          "val",
+          "cur"
+        ]
+      },
+      {
+        "x": 920,
+        "y": 2730,
+        "w": 180,
+        "h": 80,
+        "text": "lc[cur] != -1",
+        "figure": "Diamond",
+        "variables": [
+          "lc",
+          "cur"
+        ]
+      },
+      {
+        "x": 825,
+        "y": 2860,
+        "w": 150,
+        "h": 80,
+        "text": " q 放入 lc[cur]",
+        "figure": "Rectangle",
+        "variables": [
+          "lc",
+          "cur",
+          "q"
+        ],
+        "data": ""
+      },
+      {
+        "x": 915,
+        "y": 2990,
+        "w": 190,
+        "h": 80,
+        "text": "rc[cur] != -1",
+        "figure": "Diamond",
+        "variables": [
+          "rc",
+          "cur"
+        ]
+      },
+      {
+        "x": 820,
+        "y": 3120,
+        "w": 150,
+        "h": 80,
+        "text": " q 放入 rc[cur]",
+        "figure": "Rectangle",
+        "variables": [
+          "rc",
+          "cur",
+          "q"
+        ],
+        "data": ""
+      },
+      {
+        "x": 950,
+        "y": 30,
+        "w": 120,
+        "h": 80,
+        "text": "開始",
+        "figure": "Circle",
+        "variables": []
+      },
+      {
+        "x": 950,
+        "y": 3300,
+        "w": 120,
+        "h": 80,
+        "text": "結束",
+        "figure": "Circle",
+        "variables": []
+      }
+    ],
+    "links": [
+      {
+        "from": 2,
+        "to": 3,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 215,
+            "y": 1630
+          }
+        ]
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 425,
+            "y": 1630
+          }
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 320,
+            "y": 1500
+          }
+        ]
+      },
+      {
+        "from": 16,
+        "to": 17,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 640,
+            "y": 1630
+          }
+        ]
+      },
+      {
+        "from": 15,
+        "to": 18,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 860,
+            "y": 1630
+          }
+        ]
+      },
+      {
+        "from": 10,
+        "to": 15,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 750,
+            "y": 1500
+          }
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 13,
+        "to": 9,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 215,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1370
+          }
+        ]
+      },
+      {
+        "from": 14,
+        "to": 9,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 425,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1370
+          }
+        ]
+      },
+      {
+        "from": 17,
+        "to": 9,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 640,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1370
+          }
+        ]
+      },
+      {
+        "from": 18,
+        "to": 9,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 860,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1955
+          },
+          {
+            "x": 90,
+            "y": 1370
+          }
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 530,
+            "y": 980
+          }
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "進入迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 9,
+        "to": 1,
+        "anchorFrom": 2,
+        "anchorTo": 0,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 970,
+            "y": 1370
+          },
+          {
+            "x": 970,
+            "y": 2005
+          },
+          {
+            "x": 50,
+            "y": 2005
+          },
+          {
+            "x": 50,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "anchorFrom": 2,
+        "anchorTo": 0,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 1090,
+            "y": 980
+          },
+          {
+            "x": 1090,
+            "y": 2005
+          },
+          {
+            "x": 50,
+            "y": 2005
+          },
+          {
+            "x": 50,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 1,
+        "to": 19,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "離開迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 1970,
+            "y": 330
+          },
+          {
+            "x": 1970,
+            "y": 2055
+          },
+          {
+            "x": 1010,
+            "y": 2055
+          }
+        ]
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 22,
+        "to": 23,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 24,
+        "to": 25,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 900,
+            "y": 2770
+          }
+        ]
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 26,
+        "to": 27,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 895,
+            "y": 3030
+          }
+        ]
+      },
+      {
+        "from": 25,
+        "to": 26,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 900,
+            "y": 2965
+          },
+          {
+            "x": 1010,
+            "y": 2965
+          }
+        ]
+      },
+      {
+        "from": 24,
+        "to": 26,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 1120,
+            "y": 2770
+          },
+          {
+            "x": 1120,
+            "y": 2965
+          },
+          {
+            "x": 1010,
+            "y": 2965
+          }
+        ]
+      },
+      {
+        "from": 20,
+        "to": 21,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 27,
+        "to": 20,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 895,
+            "y": 3225
+          },
+          {
+            "x": 790,
+            "y": 3225
+          },
+          {
+            "x": 790,
+            "y": 2250
+          }
+        ]
+      },
+      {
+        "from": 26,
+        "to": 20,
+        "anchorFrom": 2,
+        "anchorTo": 0,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 1125,
+            "y": 3030
+          },
+          {
+            "x": 1125,
+            "y": 3225
+          },
+          {
+            "x": 790,
+            "y": 3225
+          },
+          {
+            "x": 790,
+            "y": 2250
+          }
+        ]
+      },
+      {
+        "from": 19,
+        "to": 20,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 28,
+        "to": 0,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 20,
+        "to": 29,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 1230,
+            "y": 2250
+          },
+          {
+            "x": 1230,
+            "y": 3275
+          },
+          {
+            "x": 1010,
+            "y": 3275
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [],
+  "structs": [],
+  "cases": [
+    [
+      "7\n50 70 30 80 20 60 40",
+      "50\n30\n70\n20\n40\n60\n80",
+      "放進去的順序跟一層一層的順序不一樣"
+    ],
+    [
+      "5\n3 1 4 5 2",
+      "3\n1\n4\n2\n5",
+      "2 在第 3 層的左邊"
+    ],
+    [
+      "7\n5 8 2 9 1 7 3",
+      "5\n2\n8\n1\n3\n7\n9",
+      ""
+    ]
+  ]
+}

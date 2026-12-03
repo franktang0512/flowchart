@@ -92,7 +92,8 @@ export function RunArea({ visible, panes, run, error, partial, step, onStep, whi
     const isList = Array.isArray(v);
     const isGrid = isList && v.length > 0 && Array.isArray(v[0]);
     // struct：一筆（e）或裝 struct 的 vector、array（edges）
-    const isRecords = isList && v.length > 0 && isRecord(v[0]);
+    // （queue<Node*> 裝的是指標，不是 struct：一格一格寫 → #3）
+    const isRecords = isList && v.length > 0 && isRecord(v[0]) && !ptrText(v[0]);
     const wide = isList || isRecord(v);
     return (
       <div key={name} className={'var_box' + (wide ? ' is_list' : '') + extra}>
@@ -295,7 +296,7 @@ interface HeapItem {
 }
 const isPtrValue = (x: unknown) => x === null || (x != null && typeof x == 'object' && typeof (x as { __ptr?: unknown }).__ptr == 'number');
 
-/** 從指標開始沿著指標欄位（例如 next）走下去：#2(3) → #1(5) → nullptr；最多 12 筆，繞回來的標出來 */
+/** 從指標開始沿著指標欄位（例如 next）走下去：#2(3) → #1(5) → nullptr；最多 12 筆，繞回來的標出來（有兩個以上指標欄位的只寫第一筆） */
 function chainText(start: unknown, heapRaw: unknown): string {
   const heap = Array.isArray(heapRaw) ? heapRaw as HeapItem[] : [];
   const parts: string[] = [];
@@ -310,8 +311,10 @@ function chainText(start: unknown, heapRaw: unknown): string {
     const keys = Object.keys(node.v);
     const data = keys.find(k => !isPtrValue(node.v[k]));
     parts.push(`#${p.__ptr}${node.del ? t('（已 delete）', ' (deleted)') : data ? `(${String(node.v[data])})` : ''}`);
-    const link = keys.find(k => isPtrValue(node.v[k]));
-    if (!link) return parts.join(' → ');
+    // 樹的節點有 left、right 兩個指標：不知道要往哪邊走，只寫指到的那一筆
+    const links = keys.filter(k => isPtrValue(node.v[k]));
+    if (links.length != 1) return parts.join(' → ');
+    const link = links[0];
     p = node.v[link] as { __ptr: number } | null;
   }
   return parts.length ? parts.join(' → ') + ' → nullptr' : '';
@@ -484,7 +487,7 @@ function ListValue({ items: raw, prev: rawPrev, kind }: { items: unknown[]; prev
       {items.map((item, k) => (
         <span key={k} ref={k == changed ? changedRef : undefined} className={'list_item' + (k == changed ? ' changed' : '') + (kind && kind != '陣列' && !tag(k) ? ' is_inner' : '')}>
           {/* 還沒放值的格子（int a[n]; 宣告後還沒放值）顯示 ? */}
-          {tag(k) && <small>{tag(k)}</small>}{item === null || item === undefined ? '?' : String(item)}
+          {tag(k) && <small>{tag(k)}</small>}{item === null || item === undefined ? '?' : ptrText(item) ?? String(item)}
         </span>
       ))}
       {(kind == '堆疊' || kind == '佇列') && <span className="list_end" aria-hidden="true">{kind == '堆疊' ? '⇆' : '⇠'}</span>}

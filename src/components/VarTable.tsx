@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { LocalVar, ParamInfo } from '../engine/modules';
 import { INT_PTR, isContainerType, type VarType } from '../engine/structure';
-import { findStruct, getStructs, isPair, PAIR_TYPES } from '../engine/structs';
+import { findStruct, getStructs, isPair, PAIR_TYPES, ptrElem } from '../engine/structs';
 import { charInit, mapParts, pyElemName } from '../engine/modules';
 import { t, useLang } from '../i18n';
 import { getTarget, isCode, isPython } from '../target';
@@ -121,8 +121,8 @@ export function VarTable({ rows, structArea, allowed, onChange, onCommit, onDele
                     <tr key={k + ':' + p.name} className="param_row">
                       <td><ParamName name={p.name} onCommit={name => module.onParam(k, { name })} /></td>
                       <td>
-                        <select className="var_input" value={typeValue(p.type, p.float, p.long)} onChange={e => module.onParam(k, fromTypeValue(e.target.value) as Partial<ParamInfo>)}>
-                          <TypeOptions />
+                        <select className="var_input" value={paramTypeValue(p)} onChange={e => module.onParam(k, paramFromValue(e.target.value))}>
+                          <ParamTypeOptions current={p} />
                         </select>
                       </td>
                       {/* 初始值：參數的值由「執行模組」積木傳進來（C++ 其實可以給預設值，這裡先只練習傳參數） */}
@@ -214,6 +214,27 @@ export const fromTypeValue = (value: string) => (value == 'float'
   : value == 'char'
   ? { type: '文字' as const, float: undefined, long: undefined, char: true }
   : { type: value as VarRow['type'], float: undefined, long: undefined, char: undefined });
+
+/** 參數型別選單的值：跟變數一樣，指標參數是 ptr:Node */
+export const paramTypeValue = (p: ParamInfo) => (p.type == '指標' ? PTR_PREFIX + (p.to ?? '') : typeValue(p.type, p.float, p.long));
+export const paramFromValue = (value: string): Partial<ParamInfo> => (value.startsWith(PTR_PREFIX)
+  ? { type: '指標', to: value.slice(PTR_PREFIX.length), float: undefined, long: undefined }
+  : { ...fromTypeValue(value), to: undefined } as Partial<ParamInfo>);
+
+/** 參數的型別選項：int、string…；C++ 還可以是指到自己定義的 struct 的指標（例如走樹的 Node* p） */
+export function ParamTypeOptions({ current }: { current?: ParamInfo }) {
+  return (
+    <>
+      <TypeOptions />
+      {getTarget() == 'cpp' && getStructs().length > 0 && (
+        <optgroup label={t('指標', 'Pointers')}>
+          {getStructs().map(s => <option key={s.name} value={PTR_PREFIX + s.name}>{s.name}*</option>)}
+        </optgroup>
+      )}
+      {current?.type == '指標' && !findStruct(current.to) && <option value={PTR_PREFIX + (current.to ?? '')} disabled>{current.to || 'struct'}*（{t('不存在', 'missing')}）</option>}
+    </>
+  );
+}
 
 /** 數字、文字的選項（C++ 寫成 int、float、string）；beforeString 放在 float 和 string 中間（變數表的 array） */
 export function TypeOptions({ beforeString, withChar }: { beforeString?: React.ReactNode; withChar?: boolean } = {}) {
@@ -518,7 +539,7 @@ function VarRowView({ row, allowed, canGlobal = false, onChange, onCommit, onDel
           ? (
             // 清單一開始是空的；這一欄改成選清單裡裝什麼（C++ 要寫成 vector<int> 還是 vector<string>，或 vector<Edge>）
             <select
-              className="var_input" value={row.init == '文字' || row.init == '小數' || row.init == '長整數' || findStruct(row.init) ? row.init : '數字'}
+              className="var_input" value={row.init == '文字' || row.init == '小數' || row.init == '長整數' || findStruct(row.init) || ptrElem(row.init) ? row.init : '數字'}
               title={row.type == '二維清單'
                 ? t('二維清單一開始是空的，要先用計算積木「建立 幾 列 幾 行」；這裡選裡面要裝什麼', 'The 2D list starts empty. Make it with a Math block (rows × columns). Choose what it holds.')
                 : row.type == '陣列'
@@ -543,6 +564,8 @@ function VarRowView({ row, allowed, canGlobal = false, onChange, onCommit, onDel
                         set、priority_queue 要比大小，只能裝 pair */}
                     {!sortedType(row.type) && getStructs().map(s => <option key={s.name} value={s.name}>{t(`裝 ${s.name}`, s.name)}</option>)}
                     {PAIR_TYPES.map(p => <option key={p} value={p}>{t(`裝 ${p}`, p)}</option>)}
+                    {/* stack、queue 裝指標：例如樹的 BFS 用 queue<Node*> */}
+                    {(row.type == '堆疊' || row.type == '佇列') && getStructs().map(s => <option key={'p' + s.name} value={s.name + '*'}>{t(`裝 ${s.name}*`, s.name + '*')}</option>)}
                   </>
                 : <>
                     <option value="數字">{t('裝數字', 'Numbers')}</option>

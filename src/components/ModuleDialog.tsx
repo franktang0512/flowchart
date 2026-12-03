@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { isName, type ModuleInfo, type ParamInfo } from '../engine/modules';
 import { t, useLang } from '../i18n';
 import { canReturn, getTarget, isCode, isPython, moduleWord } from '../target';
-import { fromTypeValue, TypeOptions, typeValue } from './VarTable';
+import { paramFromValue, ParamTypeOptions, paramTypeValue } from './VarTable';
 import { DragBar, placeDialog, ResizeHandles } from './DialogFrame';
 
 export interface ModuleRequest {
@@ -108,8 +108,8 @@ function ModuleForm({ request, onClose }: { request: ModuleRequest; onClose: () 
       {params.map((p, k) => (
         <p key={k} className="module_param">
           <input value={p.name} placeholder={t('參數名稱', 'name')} onChange={e => setParam(k, { name: e.target.value })} />
-          <select value={typeValue(p.type, p.float, p.long)} onChange={e => setParam(k, fromTypeValue(e.target.value) as Partial<ParamInfo>)}>
-            <TypeOptions />
+          <select value={paramTypeValue(p)} onChange={e => setParam(k, paramFromValue(e.target.value))}>
+            <ParamTypeOptions current={p} />
           </select>
           <button onClick={() => removeParam(k)}>{t('刪除', 'Remove')}</button>
         </p>

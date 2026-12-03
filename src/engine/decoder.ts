@@ -25,7 +25,7 @@ import { charInit, cppNameProblem, elemCppType, GLOBAL_PREFIX, mapKeyCppType, ma
 import type { FlowNode } from './node';
 import { isEnterLink, isExitLink, isWhileMode } from './loops';
 import { entriesInto, exprType, fieldOf, forInit, forLoopVars, forUpdate, isFloatExpr, parseExpr, parseExprSpans, INT_PTR, isIntDeref, ptrOf, PY_CALLS, pyFor, splitFor, structOf, tupleField, type Expr, type ExprType, type VarInfo, type VarType } from './structure';
-import { allStructs, fieldCppType, fieldInit, findStruct, getStructs, isPair, type StructField } from './structs';
+import { allStructs, fieldCppType, fieldInit, findStruct, getStructs, isPair, ptrElem, type StructField } from './structs';
 
 /** 第三步「變數」表格整理出來的變數清單 */
 export interface VarStore {
@@ -171,15 +171,18 @@ export function withParams(vars: VarStore, params: ParamInfo[], locals: LocalVar
   const g = (list: string[]) => list.flatMap(n => (visible(n) ? [n] : renamed(n)));
   const globalNames = g(base.var_list.name);
   const valueOf = (n: string) => base.var_list.value[base.var_list.name.indexOf(n.startsWith(GLOBAL_PREFIX) ? n.slice(GLOBAL_PREFIX.length) : n)];
+  // 指標參數（Node* p）：跟指標變數一樣，var_list 記它指到哪一種 struct
+  const ptrParams = params.filter(p => p.type == '指標');
   return {
     var_list: {
-      name: [...globalNames, ...named.map(v => v.name.trim())],
-      value: [...globalNames.map(valueOf), ...named.map(v => v.init)],
+      name: [...globalNames, ...named.map(v => v.name.trim()), ...ptrParams.map(p => p.name)],
+      value: [...globalNames.map(valueOf), ...named.map(v => v.init), ...ptrParams.map(p => p.to ?? '')],
     },
     type_var_list: joinTypes(mapTypes(base.type_var_list, g), {
       ...lt,
       number: [...params.filter(p => p.type == '數字').map(p => p.name), ...lt.number],
       text: [...params.filter(p => p.type == '文字').map(p => p.name), ...lt.text],
+      ptr: [...ptrParams.map(p => p.name), ...lt.ptr],
     }),
     flowSized: [...(base.flowSized ?? []).filter(n => !own.has(n)), ...named.filter(v => v.type == '陣列' && v.sizeLater).map(v => v.name.trim())],
     sizes: { ...base.sizes, ...Object.fromEntries(named.filter(v => v.type == '陣列').map(v => [v.name.trim(), v.size ?? ''])) },
@@ -691,7 +694,16 @@ export function checkCall(vars: VarStore, modules: ModuleInfo[], name: string, a
       continue;
     }
     const what = { str: t('文字', 'text'), char: t('文字', 'text'), list: t('清單', 'a list'), bool: t('判斷式（是或否）', 'a true/false condition'), num: t('數字', 'a number'), struct: t('一整筆 struct 資料', 'a whole struct'), ptr: t('指標', 'a pointer') }[type];
-    if ((p.type == '數字' && type != 'num') || (p.type == '文字' && (type == 'list' || type == 'struct'))) {
+    // 指標參數：要放指到同一種 struct 的指標（例如 root、p->left）或 nullptr
+    if (p.type == '指標') {
+      const ptr = ptrOf(parseExpr(args[k]), varInfoMap(vars));
+      if (ptr != 'null' && !(ptr && ptr.level == 1 && ptr.s == p.to)) {
+        alert(t(`參數「${p.name}」是 ${p.to}*，只能放指到 ${p.to} 的指標（例如 p->left）或 nullptr，但填的「${args[k].trim()}」是${ptr ? ' ' + ptrName(ptr) : what}。`, `"${p.name}" is a ${p.to}*. Put a pointer to a ${p.to} (like p->left) or nullptr, but "${args[k].trim()}" is ${ptr ? ptrName(ptr) : what}.`));
+        return false;
+      }
+      continue;
+    }
+    if ((p.type == '數字' && type != 'num') || (p.type == '文字' && (type == 'list' || type == 'struct' || type == 'ptr'))) {
       alert(t(`參數「${p.name}」是${p.type}，但填的「${args[k].trim()}」是${what}：請改成${p.type}。`, `"${p.name}" is ${p.type == '數字' ? 'a number' : 'text'}, but "${args[k].trim()}" is ${what}. Change it.`));
       return false;
     }
@@ -821,6 +833,22 @@ export function checkValueType(vars: VarStore, modules: ModuleInfo[], target: st
   // 二維 vector 的某一列 g[u]：看 g 裡裝什麼
   const row = listItemTarget(target);
   if (row && vars.type_var_list.grid.includes(row.list)) return checkValueType(vars, modules, row.list, value, where);
+  // 裝指標的容器（queue<Node*>）：要放指到同一種 struct 的指標，例如 root、p->left
+  const pe = ptrElem(holds);
+  if (pe) {
+    let ptr: ReturnType<typeof ptrOf> = null;
+    try {
+      ptr = ptrOf(parseExpr(value), varInfoMap(vars));
+    }
+    catch {
+      ptr = null;
+    }
+    if (ptr != 'null' && !(ptr && ptr.level == 1 && ptr.s == pe)) {
+      alert(t(`「${target}」裡面裝的是 ${pe}*，要放指到 ${pe} 的指標（例如 root、p->left），但「${v}」是${ptr ? ' ' + ptrName(ptr) : what}。`, `"${target}" holds ${pe}* pointers. Put a pointer to a ${pe} in it (like root or p->left), but "${v}" is ${ptr ? ptrName(ptr) : what}.`));
+      return false;
+    }
+    return true;
+  }
   // 裝 struct 的容器：要放同一種 struct 的一整筆資料（例如 edges.push_back(e)）
   if (findStruct(holds)) {
     let sname: string | null = null;
@@ -1957,6 +1985,8 @@ class CodeGenerator {
     if (this.isMap(list)) holds = mapParts(holds).value;
     // 裝 struct：複製一份放進去
     if (findStruct(holds)) return `__rec(${value}, ${i}, ${JSON.stringify(list)}, ${JSON.stringify(holds)})`;
+    // 裝指標（queue<Node*>）：要是指到同一種 struct 的指標或 nullptr
+    if (ptrElem(holds)) return `__ptr(${value}, ${i}, ${JSON.stringify(list)}, ${JSON.stringify(ptrElem(holds))})`;
     const elem = elemCppType(holds);
     return `__listItem(${value}, ${i}, ${JSON.stringify(list)}, ${JSON.stringify(elem)})`;
   }
@@ -2507,7 +2537,9 @@ class CodeGenerator {
             const head = `function __mod${this.sheet}(${this.params.map(p => p.name).join(', ')}){\n`
               + `if (arguments.length != ${this.params.length}) __err('argCount', ${i}, { name: ${name}, got: arguments.length, n: ${this.params.length} });\n`
               // 傳進來的值照參數的型別檢查
-              + this.params.map(p => `${p.name} = ${p.type == '文字' ? '__text' : this.numConv(p.name)}(${p.name}, ${i}, ${JSON.stringify(p.name)});\n`).join('')
+              + this.params.map(p => (p.type == '指標'
+                ? `${p.name} = __ptr(${p.name}, ${i}, ${JSON.stringify(p.name)}, ${JSON.stringify(p.to ?? '')});\n`
+                : `${p.name} = ${p.type == '文字' ? '__text' : this.numConv(p.name)}(${p.name}, ${i}, ${JSON.stringify(p.name)});\n`)).join('')
               // 區域變數：每次執行模組都重新從初始值開始（遞迴時每一層有自己的一份）
               + this.locals.map(v => `var ${v.name.trim()} = ${initialValue(this.vars, v.name.trim(), v.init)};\n`).join('')
               + 'var __ret;\n';

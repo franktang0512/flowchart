@@ -1,7 +1,7 @@
 // 「看程式」：流程圖的結構 → C++（學習目標是 C++ 時，清單的索引從 0 開始，所以位置直接照抄）。
 // 給學生看「流程圖怎麼變成程式」，以好讀為主：型別照第三步學生選的 int / float / string，清單用 vector。
 import { t } from '../i18n';
-import { charInit, cppType, elemCppType, mapKeyCppType, mapParts, splitArgs } from './modules';
+import { charInit, cppType, elemCppType, paramCppType, mapKeyCppType, mapParts, splitArgs } from './modules';
 import { CHAR_TESTS, exprType, fieldOf, isContainerType, parseExpr, type Expr, type ExprType, type ModuleProgram, type Stmt, type VarInfo } from './structure';
 import { fieldCppType, findStruct, getStructs, isPair } from './structs';
 
@@ -31,7 +31,7 @@ export function toCpp(program: Stmt[], varList: VarInfo[], modules: ModuleProgra
   let current: ModuleProgram | null = null;
   const enter = (m: ModuleProgram | null) => {
     current = m;
-    vars = m ? new Map([...globalOnly.map(v => [v.name, v] as const), ...m.params.map(p => [p.name, { name: p.name, type: p.type, init: '', float: p.float, long: p.long } as VarInfo] as const), ...localsOf(m).map(v => [v.name, v] as const)]) : globals;
+    vars = m ? new Map([...globalOnly.map(v => [v.name, v] as const), ...m.params.map(p => [p.name, { name: p.name, type: p.type, init: p.to ?? '', float: p.float, long: p.long } as VarInfo] as const), ...localsOf(m).map(v => [v.name, v] as const)]) : globals;
   };
   /** 全部的變數（全域＋各模組的區域變數；名字不會重複，執行時會擋） */
   const allVars = [...varList, ...modules.flatMap(localsOf)];
@@ -474,7 +474,7 @@ export function toCpp(program: Stmt[], varList: VarInfo[], modules: ModuleProgra
   enter(null);
   stmts(program, 1);
   const body = lines.splice(0);
-  const paramCode = (m: ModuleProgram) => m.params.map(p => `${cppType(p.type, p.float, p.long)} ${p.name}`).join(', ');
+  const paramCode = (m: ModuleProgram) => m.params.map(p => `${paramCppType(p)} ${p.name}`).join(', ');
   /** 函式的回傳型別：沒有回傳值是 void */
   const retType = (m: ModuleProgram) => (m.returns ? cppType(m.returns, m.returnsFloat, m.returnsLong) : 'void');
   const declLine = (v: VarInfo, pad: string) => {

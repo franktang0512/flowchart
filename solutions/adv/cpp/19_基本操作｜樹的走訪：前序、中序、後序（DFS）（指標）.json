@@ -1,0 +1,985 @@
+{
+  "app": "flowchart-worksheet",
+  "version": 1,
+  "savedAt": "2026-11-16T00:00:00.000Z",
+  "question": "adv/t_dfs",
+  "questionTitle": "基本操作｜樹的走訪：前序、中序、後序（DFS）",
+  "page": 2,
+  "student": {
+    "className": "",
+    "number": "",
+    "name": ""
+  },
+  "step1": {
+    "note": "跟上一題一樣放進去；前序、中序、後序各寫一個模組，參數是 Node* p，p 是 nullptr 就什麼都不做",
+    "hint": "n：幾個數字；x：數字；root：根",
+    "hint2": "前序、中序、後序"
+  },
+  "variables": [
+    {
+      "desc": "幾個數字",
+      "name": "n",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "數字",
+      "name": "x",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "指到根",
+      "name": "root",
+      "type": "指標",
+      "init": "Node"
+    },
+    {
+      "desc": "指到要接新節點的那個指標",
+      "name": "pp",
+      "type": "指標的指標",
+      "init": "Node"
+    }
+  ],
+  "flowchart": {
+    "nodes": [
+      {
+        "x": 290,
+        "y": 160,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 n",
+        "figure": "Parallelogram",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 260,
+        "y": 290,
+        "w": 180,
+        "h": 80,
+        "text": "for (int i = 0; i < n; i++)",
+        "figure": "For_Loop",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 290,
+        "y": 420,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 x",
+        "figure": "Parallelogram",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "x": 280,
+        "y": 550,
+        "w": 140,
+        "h": 80,
+        "text": " pp 設為 &root",
+        "figure": "Rectangle",
+        "variables": [
+          "root",
+          "pp"
+        ],
+        "data": ""
+      },
+      {
+        "x": 285,
+        "y": 680,
+        "w": 130,
+        "h": 80,
+        "text": "*pp != nullptr",
+        "figure": "While_Loop",
+        "variables": [
+          "n",
+          "pp"
+        ],
+        "data": "while"
+      },
+      {
+        "x": 285,
+        "y": 810,
+        "w": 130,
+        "h": 90,
+        "text": "x < (*pp)->val",
+        "figure": "Diamond",
+        "variables": [
+          "x",
+          "pp"
+        ]
+      },
+      {
+        "x": 120,
+        "y": 950,
+        "w": 200,
+        "h": 80,
+        "text": " pp 設為 &(*pp)->left",
+        "figure": "Rectangle",
+        "variables": [
+          "pp"
+        ],
+        "data": ""
+      },
+      {
+        "x": 380,
+        "y": 950,
+        "w": 130,
+        "h": 80,
+        "text": " pp 設為 &(*pp)->right",
+        "figure": "Rectangle",
+        "variables": [
+          "pp"
+        ],
+        "data": ""
+      },
+      {
+        "x": 230,
+        "y": 1130,
+        "w": 240,
+        "h": 85,
+        "text": " *pp 設為 new Node{x, nullptr, nullptr}",
+        "figure": "Rectangle",
+        "variables": [
+          "n",
+          "x",
+          "pp"
+        ],
+        "data": ""
+      },
+      {
+        "x": 265,
+        "y": 1315,
+        "w": 170,
+        "h": 80,
+        "text": "preorder(root)",
+        "figure": "Function",
+        "variables": [
+          "root"
+        ]
+      },
+      {
+        "x": 270,
+        "y": 1445,
+        "w": 160,
+        "h": 80,
+        "text": "inorder(root)",
+        "figure": "Function",
+        "variables": [
+          "n",
+          "root"
+        ]
+      },
+      {
+        "x": 255,
+        "y": 1575,
+        "w": 190,
+        "h": 80,
+        "text": "postorder(root)",
+        "figure": "Function",
+        "variables": [
+          "root"
+        ]
+      },
+      {
+        "x": 290,
+        "y": 30,
+        "w": 120,
+        "h": 80,
+        "text": "開始",
+        "figure": "Circle",
+        "variables": []
+      },
+      {
+        "x": 290,
+        "y": 1705,
+        "w": 120,
+        "h": 80,
+        "text": "結束",
+        "figure": "Circle",
+        "variables": []
+      }
+    ],
+    "links": [
+      {
+        "from": 2,
+        "to": 3,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 220,
+            "y": 855
+          }
+        ]
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 445,
+            "y": 855
+          }
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 6,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 220,
+            "y": 1055
+          },
+          {
+            "x": 90,
+            "y": 1055
+          },
+          {
+            "x": 90,
+            "y": 720
+          }
+        ]
+      },
+      {
+        "from": 7,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 445,
+            "y": 1055
+          },
+          {
+            "x": 90,
+            "y": 1055
+          },
+          {
+            "x": 90,
+            "y": 720
+          }
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 4,
+        "to": 8,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 610,
+            "y": 720
+          },
+          {
+            "x": 610,
+            "y": 1105
+          },
+          {
+            "x": 350,
+            "y": 1105
+          }
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "進入迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 8,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 350,
+            "y": 1240
+          },
+          {
+            "x": 50,
+            "y": 1240
+          },
+          {
+            "x": 50,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 1,
+        "to": 9,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "離開迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 650,
+            "y": 330
+          },
+          {
+            "x": 650,
+            "y": 1290
+          },
+          {
+            "x": 350,
+            "y": 1290
+          }
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 12,
+        "to": 0,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 11,
+        "to": 13,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "preorder",
+      "params": [
+        {
+          "name": "p",
+          "type": "指標",
+          "to": "Node",
+          "desc": "要走的那棵樹的根（nullptr 是沒有）"
+        }
+      ],
+      "flowchart": {
+        "nodes": [
+          {
+            "x": 185,
+            "y": 160,
+            "w": 170,
+            "h": 80,
+            "text": "p != nullptr",
+            "figure": "Diamond",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 70,
+            "y": 290,
+            "w": 140,
+            "h": 80,
+            "text": "輸出 p->val",
+            "figure": "Parallelogram",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 40,
+            "y": 420,
+            "w": 200,
+            "h": 80,
+            "text": "preorder(p->left)",
+            "figure": "Function",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 80,
+            "y": 550,
+            "w": 120,
+            "h": 80,
+            "text": "preorder(p->right)",
+            "figure": "Function",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 210,
+            "y": 30,
+            "w": 120,
+            "h": 80,
+            "text": "開始",
+            "figure": "Circle",
+            "variables": []
+          },
+          {
+            "x": 210,
+            "y": 680,
+            "w": 120,
+            "h": 80,
+            "text": "結束",
+            "figure": "Circle",
+            "variables": []
+          }
+        ],
+        "links": [
+          {
+            "from": 1,
+            "to": 2,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "anchorFrom": 0,
+            "anchorTo": 1,
+            "text": "真",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 140,
+                "y": 200
+              }
+            ]
+          },
+          {
+            "from": 4,
+            "to": 0,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 3,
+            "to": 5,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 140,
+                "y": 655
+              },
+              {
+                "x": 270,
+                "y": 655
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "anchorFrom": 2,
+            "anchorTo": 1,
+            "text": "假",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 375,
+                "y": 200
+              },
+              {
+                "x": 375,
+                "y": 655
+              },
+              {
+                "x": 270,
+                "y": 655
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "inorder",
+      "params": [
+        {
+          "name": "p",
+          "type": "指標",
+          "to": "Node",
+          "desc": "要走的那棵樹的根（nullptr 是沒有）"
+        }
+      ],
+      "flowchart": {
+        "nodes": [
+          {
+            "x": 185,
+            "y": 160,
+            "w": 170,
+            "h": 80,
+            "text": "p != nullptr",
+            "figure": "Diamond",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 50,
+            "y": 290,
+            "w": 180,
+            "h": 80,
+            "text": "inorder(p->left)",
+            "figure": "Function",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 70,
+            "y": 420,
+            "w": 140,
+            "h": 80,
+            "text": "輸出 p->val",
+            "figure": "Parallelogram",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 40,
+            "y": 550,
+            "w": 200,
+            "h": 80,
+            "text": "inorder(p->right)",
+            "figure": "Function",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 210,
+            "y": 30,
+            "w": 120,
+            "h": 80,
+            "text": "開始",
+            "figure": "Circle",
+            "variables": []
+          },
+          {
+            "x": 210,
+            "y": 680,
+            "w": 120,
+            "h": 80,
+            "text": "結束",
+            "figure": "Circle",
+            "variables": []
+          }
+        ],
+        "links": [
+          {
+            "from": 1,
+            "to": 2,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "anchorFrom": 0,
+            "anchorTo": 1,
+            "text": "真",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 140,
+                "y": 200
+              }
+            ]
+          },
+          {
+            "from": 4,
+            "to": 0,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 3,
+            "to": 5,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 140,
+                "y": 655
+              },
+              {
+                "x": 270,
+                "y": 655
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "anchorFrom": 2,
+            "anchorTo": 1,
+            "text": "假",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 375,
+                "y": 200
+              },
+              {
+                "x": 375,
+                "y": 655
+              },
+              {
+                "x": 270,
+                "y": 655
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "postorder",
+      "params": [
+        {
+          "name": "p",
+          "type": "指標",
+          "to": "Node",
+          "desc": "要走的那棵樹的根（nullptr 是沒有）"
+        }
+      ],
+      "flowchart": {
+        "nodes": [
+          {
+            "x": 130,
+            "y": 160,
+            "w": 170,
+            "h": 80,
+            "text": "p != nullptr",
+            "figure": "Diamond",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 50,
+            "y": 290,
+            "w": 120,
+            "h": 80,
+            "text": "postorder(p->left)",
+            "figure": "Function",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 45,
+            "y": 420,
+            "w": 130,
+            "h": 80,
+            "text": "postorder(p->right)",
+            "figure": "Function",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 40,
+            "y": 550,
+            "w": 140,
+            "h": 80,
+            "text": "輸出 p->val",
+            "figure": "Parallelogram",
+            "variables": [
+              "p"
+            ]
+          },
+          {
+            "x": 155,
+            "y": 30,
+            "w": 120,
+            "h": 80,
+            "text": "開始",
+            "figure": "Circle",
+            "variables": []
+          },
+          {
+            "x": 155,
+            "y": 680,
+            "w": 120,
+            "h": 80,
+            "text": "結束",
+            "figure": "Circle",
+            "variables": []
+          }
+        ],
+        "links": [
+          {
+            "from": 1,
+            "to": 2,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "anchorFrom": 0,
+            "anchorTo": 1,
+            "text": "真",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 110,
+                "y": 200
+              }
+            ]
+          },
+          {
+            "from": 4,
+            "to": 0,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": []
+          },
+          {
+            "from": 3,
+            "to": 5,
+            "anchorFrom": 3,
+            "anchorTo": 1,
+            "text": "",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 110,
+                "y": 655
+              },
+              {
+                "x": 215,
+                "y": 655
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "anchorFrom": 2,
+            "anchorTo": 1,
+            "text": "假",
+            "mode": "straight",
+            "bends": [],
+            "points": [
+              {
+                "x": 320,
+                "y": 200
+              },
+              {
+                "x": 320,
+                "y": 655
+              },
+              {
+                "x": 215,
+                "y": 655
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "structs": [
+    {
+      "id": 1,
+      "name": "Node",
+      "fields": [
+        {
+          "name": "val",
+          "type": "數字"
+        },
+        {
+          "name": "left",
+          "type": "指標",
+          "to": "Node"
+        },
+        {
+          "name": "right",
+          "type": "指標",
+          "to": "Node"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "7\n50 30 70 20 40 60 80",
+      "50\n30\n20\n40\n70\n60\n80\n20\n30\n40\n50\n60\n70\n80\n20\n40\n30\n60\n80\n70\n50",
+      "左右都滿的樹"
+    ],
+    [
+      "5\n3 1 4 5 2",
+      "3\n1\n2\n4\n5\n1\n2\n3\n4\n5\n2\n1\n5\n4\n3",
+      "2 在 1 的右邊"
+    ],
+    [
+      "4\n4 3 2 1",
+      "4\n3\n2\n1\n1\n2\n3\n4\n1\n2\n3\n4",
+      "一直比較小，全部往左排成一條"
+    ]
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜樹的走訪：前序、中序、後序（DFS）",
+  "question": "二元搜尋樹（BST）是一種二元樹：每個節點左邊的數字都比它小，右邊的都比它大。把數字照順序一個一個放進去（第一個是根）：從根開始比，比較小往左走、比較大往右走，走到沒有節點的地方就放在那裡。\n走訪就是把每個節點都看一次。先往下走到底再回頭的走法叫深度優先（DFS），依「什麼時候輸出自己」分成三種：\n前序：先輸出自己，再走左邊、再走右邊\n中序：先走左邊，再輸出自己，再走右邊\n後序：先走左邊、再走右邊，最後輸出自己\n提示：「走一棵樹」可以寫成一個模組（函式），走左邊、右邊就是再執行自己（遞迴）；沒有節點就什麼都不做。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的整數，照順序放進 BST。先輸出前序、再輸出中序、最後輸出後序，每個數字各輸出一行。\n想想看：中序輸出的數字有什麼特別？",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n50 30 70 20 40 60 80",
+      "output": "50\n30\n20\n40\n70\n60\n80\n20\n30\n40\n50\n60\n70\n80\n20\n40\n30\n60\n80\n70\n50",
+      "note": "左右都滿的樹"
+    },
+    {
+      "input": "5\n3 1 4 5 2",
+      "output": "3\n1\n2\n4\n5\n1\n2\n3\n4\n5\n2\n1\n5\n4\n3",
+      "note": "2 在 1 的右邊"
+    },
+    {
+      "input": "4\n4 3 2 1",
+      "output": "4\n3\n2\n1\n1\n2\n3\n4\n1\n2\n3\n4",
+      "note": "一直比較小，全部往左排成一條"
+    }
+  ],
+  "en": {
+    "title": "Basics | Tree traversal: preorder, inorder, postorder (DFS)",
+    "question": "A binary search tree (BST) is a binary tree where everything to the left of a node is smaller than it, and everything to the right is bigger. Put the numbers in one by one, in order (the first one is the root): start at the root; if the new number is smaller go left, if bigger go right; when there is no node there, put it there.\nTraversal means visiting every node once. Going all the way down before coming back is depth-first search (DFS). There are three kinds, by when you output the node itself:\nPreorder: output the node, then the left side, then the right side\nInorder: the left side, then output the node, then the right side\nPostorder: the left side, then the right side, then output the node\nHint: \"visit a tree\" can be a module (function). Visiting the left and right sides means running itself again (recursion). If there is no node, do nothing.\nFirst input n (at most 20), then n different whole numbers to put in the BST in order. Output preorder, then inorder, then postorder, one number per line.\nThink: what is special about the inorder output?",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n50 30 70 20 40 60 80",
+        "output": "50\n30\n20\n40\n70\n60\n80\n20\n30\n40\n50\n60\n70\n80\n20\n40\n30\n60\n80\n70\n50",
+        "note": "A full tree"
+      },
+      {
+        "input": "5\n3 1 4 5 2",
+        "output": "3\n1\n2\n4\n5\n1\n2\n3\n4\n5\n2\n1\n5\n4\n3",
+        "note": "2 is to the right of 1"
+      },
+      {
+        "input": "4\n4 3 2 1",
+        "output": "4\n3\n2\n1\n1\n2\n3\n4\n1\n2\n3\n4",
+        "note": "Each one is smaller, so they all go left in one line"
+      }
+    ]
+  }
+}

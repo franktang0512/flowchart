@@ -6,7 +6,7 @@ import type { Diagram } from './diagram';
 import { FlowError, tokenize, type Token } from './decoder';
 import { eofVar, parseSortKeys, sortKeyExpr, splitOutput, splitRectangle, splitTarget, type RectAction, type SortKey } from './labels';
 import { mapParts, parseCall, splitArgs, type ModuleInfo, type ModuleSource } from './modules';
-import { findStruct, type StructField } from './structs';
+import { findStruct, ptrElem, type StructField } from './structs';
 import { getTarget, isPython } from '../target';
 import type { FlowNode } from './node';
 import { isEnterLink, isExitLink, isWhileMode } from './loops';
@@ -788,6 +788,12 @@ export function ptrOf(e: Expr, vars: Map<string, VarInfo>): { s: string; level: 
     case 'deref': {
       const a = ptrOf(e.a, vars);
       return a && a != 'null' && a.level == 2 ? { s: a.s, level: 1 } : null;
+    }
+    // queue<Node*> 的 q.front()、stack<Node*> 的 s.top()
+    case 'method': {
+      const v = e.obj.t == 'var' && ['top', 'front', 'back'].includes(e.name) ? vars.get(e.obj.name) : undefined;
+      const s = (v?.type == '堆疊' || v?.type == '佇列') ? ptrElem(v.init) : null;
+      return s ? { s, level: 1 } : null;
     }
     case 'addr': {
       const a = ptrOf(e.a, vars);
