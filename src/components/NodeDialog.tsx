@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { joinTypes, localTypes, mapTypes, METHODS, type VarStore } from '../engine/decoder';
 import { pyElemName } from '../engine/modules';
 import type { RectAction, SortKey } from '../engine/labels';
-import { cppType, fieldDefaultText, GLOBAL_PREFIX, newExprText, type LocalVar, type ModuleInfo, type ParamInfo } from '../engine/modules';
+import { cppType, fieldDefaultText, paramCppType, GLOBAL_PREFIX, newExprText, type LocalVar, type ModuleInfo, type ParamInfo } from '../engine/modules';
 import { t, useLang } from '../i18n';
 import { byTarget, canReturn as canReturnTarget, getTarget, isCode, isPython, itemWord, moduleWord } from '../target';
 import { forInit, INT_PTR, parseExpr, ptrOf, pyFor, type VarInfo } from '../engine/structure';
@@ -853,7 +853,7 @@ function DialogBody({ request, onClose, varTypes, modules, holds: globalHolds, g
         {m.params.map((p, k) => (
           <p key={p.name}>
             <label>
-              {p.name}<span className="muted">（{py ? (p.type == '文字' ? 'str' : p.float ? 'float' : 'int') : getTarget() == 'cpp' ? cppType(p.type, p.float) : p.type == '文字' ? t('文字', 'text') : t('數字', 'number')}）</span>{' = '}
+              {p.name}<span className="muted">（{py ? (p.type == '文字' ? 'str' : p.float ? 'float' : 'int') : getTarget() == 'cpp' ? paramCppType(p) : p.type == '文字' ? t('文字', 'text') : t('數字', 'number')}）</span>{' = '}
               <input
                 value={f.moduleArgs[k] ?? ''}
                 onChange={e => {
