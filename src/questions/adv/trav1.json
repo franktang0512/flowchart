@@ -1,0 +1,44 @@
+{
+  "title": "找書最多要比幾次",
+  "question": "圖書館的查書系統把書號存成一棵二元搜尋樹（跟上一個單元一樣照順序放進去，第一本是根）。找一本書時，從根開始，每往下走一層就要多比一次，所以最多要比幾次，就是這棵樹有幾層（樹的高度）。\n樹的高度可以這樣算：沒有節點的高度是 0；不然就是 1 + 左邊、右邊比較高的那一邊。\n提示：寫一個有回傳值的模組（函式），算「這一棵樹的高度」；左邊、右邊的高度就是再執行自己（遞迴）。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的書號，照順序放進樹裡。輸出找一本書最多要比幾次。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n50 30 70 20 40 60 80",
+      "output": "3",
+      "note": "每邊都滿：3 層"
+    },
+    {
+      "input": "5\n1 2 3 4 5",
+      "output": "5",
+      "note": "排成一條：5 層"
+    },
+    {
+      "input": "8\n8 3 10 1 6 14 4 7",
+      "output": "4",
+      "note": "最深的是 8 → 3 → 6 → 4（或 7）"
+    }
+  ],
+  "en": {
+    "title": "The most compares to find a book",
+    "question": "The library search system keeps book numbers in a binary search tree (put in in order, like the last unit; the first is the root). To find a book you start at the root and compare once more for each level you go down, so the most compares you may need is the number of levels (the height of the tree).\nYou can work out the height like this: no node has height 0; otherwise it is 1 + the taller of the left and right sides.\nHint: make a module (function) that returns a value: the height of this tree. The heights of the left and right sides come from running itself again (recursion).\nFirst input n (at most 20), then n different book numbers to put in the tree in order. Output the most compares needed to find a book.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n50 30 70 20 40 60 80",
+        "output": "3",
+        "note": "Every side is full: 3 levels"
+      },
+      {
+        "input": "5\n1 2 3 4 5",
+        "output": "5",
+        "note": "One long line: 5 levels"
+      },
+      {
+        "input": "8\n8 3 10 1 6 14 4 7",
+        "output": "4",
+        "note": "The deepest path is 8 → 3 → 6 → 4 (or 7)"
+      }
+    ]
+  }
+}

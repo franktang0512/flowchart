@@ -1,0 +1,942 @@
+{
+  "app": "flowchart-worksheet",
+  "version": 1,
+  "savedAt": "2026-11-16T00:00:00.000Z",
+  "question": "adv/bst1",
+  "questionTitle": "圖書館找書",
+  "page": 2,
+  "student": {
+    "className": "",
+    "number": "",
+    "name": ""
+  },
+  "step1": {
+    "note": "跟基本操作一樣放進去；找書時 p 從 root 往下，每比一本就輸出 p->val，一樣就停，走到 nullptr 就是沒有",
+    "hint": "n：幾本書；m：要找幾本；x：書號；root：根",
+    "hint2": "比過的書號，最後是找到了或沒有這本書"
+  },
+  "variables": [
+    {
+      "desc": "幾個數字",
+      "name": "n",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "數字",
+      "name": "x",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "指到根",
+      "name": "root",
+      "type": "指標",
+      "init": "Node"
+    },
+    {
+      "desc": "指到要接新節點的那個指標",
+      "name": "pp",
+      "type": "指標的指標",
+      "init": "Node"
+    },
+    {
+      "desc": "要找幾本",
+      "name": "m",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "找到了是 1",
+      "name": "found",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "現在比到哪一本",
+      "name": "p",
+      "type": "指標",
+      "init": "Node"
+    }
+  ],
+  "flowchart": {
+    "nodes": [
+      {
+        "x": 450,
+        "y": 160,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 n",
+        "figure": "Parallelogram",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 420,
+        "y": 290,
+        "w": 180,
+        "h": 80,
+        "text": "for (int i = 0; i < n; i++)",
+        "figure": "For_Loop",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 450,
+        "y": 420,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 x",
+        "figure": "Parallelogram",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "x": 440,
+        "y": 550,
+        "w": 140,
+        "h": 80,
+        "text": " pp 設為 &root",
+        "figure": "Rectangle",
+        "variables": [
+          "root",
+          "pp",
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 445,
+        "y": 680,
+        "w": 130,
+        "h": 80,
+        "text": "*pp != nullptr",
+        "figure": "While_Loop",
+        "variables": [
+          "n",
+          "pp",
+          "p"
+        ],
+        "data": "while"
+      },
+      {
+        "x": 445,
+        "y": 810,
+        "w": 130,
+        "h": 90,
+        "text": "x < (*pp)->val",
+        "figure": "Diamond",
+        "variables": [
+          "x",
+          "pp",
+          "p"
+        ]
+      },
+      {
+        "x": 280,
+        "y": 950,
+        "w": 200,
+        "h": 80,
+        "text": " pp 設為 &(*pp)->left",
+        "figure": "Rectangle",
+        "variables": [
+          "pp",
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 540,
+        "y": 950,
+        "w": 130,
+        "h": 80,
+        "text": " pp 設為 &(*pp)->right",
+        "figure": "Rectangle",
+        "variables": [
+          "pp",
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 390,
+        "y": 1130,
+        "w": 240,
+        "h": 85,
+        "text": " *pp 設為 new Node{x, nullptr, nullptr}",
+        "figure": "Rectangle",
+        "variables": [
+          "n",
+          "x",
+          "pp",
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 450,
+        "y": 1315,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 m",
+        "figure": "Parallelogram",
+        "variables": [
+          "m"
+        ]
+      },
+      {
+        "x": 420,
+        "y": 1445,
+        "w": 180,
+        "h": 80,
+        "text": "for (int j = 0; j < m; j++)",
+        "figure": "For_Loop",
+        "variables": [
+          "n",
+          "m"
+        ]
+      },
+      {
+        "x": 450,
+        "y": 1575,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 x",
+        "figure": "Parallelogram",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "x": 450,
+        "y": 1705,
+        "w": 120,
+        "h": 80,
+        "text": " p 設為 root",
+        "figure": "Rectangle",
+        "variables": [
+          "root",
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 445,
+        "y": 1835,
+        "w": 130,
+        "h": 80,
+        "text": " found 設為 0",
+        "figure": "Rectangle",
+        "variables": [
+          "n",
+          "found"
+        ],
+        "data": ""
+      },
+      {
+        "x": 400,
+        "y": 1965,
+        "w": 220,
+        "h": 80,
+        "text": "p = nullptr or found = 1",
+        "figure": "While_Loop",
+        "variables": [
+          "n",
+          "found",
+          "p"
+        ]
+      },
+      {
+        "x": 440,
+        "y": 2095,
+        "w": 140,
+        "h": 80,
+        "text": "輸出 p->val",
+        "figure": "Parallelogram",
+        "variables": [
+          "p"
+        ]
+      },
+      {
+        "x": 430,
+        "y": 2225,
+        "w": 160,
+        "h": 80,
+        "text": "p->val = x",
+        "figure": "Diamond",
+        "variables": [
+          "x",
+          "p"
+        ]
+      },
+      {
+        "x": 345,
+        "y": 2355,
+        "w": 130,
+        "h": 80,
+        "text": " found 設為 1",
+        "figure": "Rectangle",
+        "variables": [
+          "n",
+          "found"
+        ],
+        "data": ""
+      },
+      {
+        "x": 640,
+        "y": 2355,
+        "w": 160,
+        "h": 80,
+        "text": "x < p->val",
+        "figure": "Diamond",
+        "variables": [
+          "x",
+          "p"
+        ]
+      },
+      {
+        "x": 550,
+        "y": 2485,
+        "w": 140,
+        "h": 80,
+        "text": " p 設為 p->left",
+        "figure": "Rectangle",
+        "variables": [
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 750,
+        "y": 2485,
+        "w": 150,
+        "h": 80,
+        "text": " p 設為 p->right",
+        "figure": "Rectangle",
+        "variables": [
+          "p"
+        ],
+        "data": ""
+      },
+      {
+        "x": 430,
+        "y": 2665,
+        "w": 160,
+        "h": 80,
+        "text": "found = 1",
+        "figure": "Diamond",
+        "variables": [
+          "n",
+          "found"
+        ]
+      },
+      {
+        "x": 330,
+        "y": 2795,
+        "w": 150,
+        "h": 80,
+        "text": "輸出 \"找到了\"",
+        "figure": "Parallelogram",
+        "variables": []
+      },
+      {
+        "x": 540,
+        "y": 2795,
+        "w": 190,
+        "h": 80,
+        "text": "輸出 \"沒有這本書\"",
+        "figure": "Parallelogram",
+        "variables": []
+      },
+      {
+        "x": 450,
+        "y": 30,
+        "w": 120,
+        "h": 80,
+        "text": "開始",
+        "figure": "Circle",
+        "variables": []
+      },
+      {
+        "x": 450,
+        "y": 2975,
+        "w": 120,
+        "h": 80,
+        "text": "結束",
+        "figure": "Circle",
+        "variables": []
+      }
+    ],
+    "links": [
+      {
+        "from": 2,
+        "to": 3,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 380,
+            "y": 855
+          }
+        ]
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 605,
+            "y": 855
+          }
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 6,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 380,
+            "y": 1055
+          },
+          {
+            "x": 250,
+            "y": 1055
+          },
+          {
+            "x": 250,
+            "y": 720
+          }
+        ]
+      },
+      {
+        "from": 7,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 605,
+            "y": 1055
+          },
+          {
+            "x": 250,
+            "y": 1055
+          },
+          {
+            "x": 250,
+            "y": 720
+          }
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 4,
+        "to": 8,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 770,
+            "y": 720
+          },
+          {
+            "x": 770,
+            "y": 1105
+          },
+          {
+            "x": 510,
+            "y": 1105
+          }
+        ]
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "進入迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 8,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 510,
+            "y": 1240
+          },
+          {
+            "x": 210,
+            "y": 1240
+          },
+          {
+            "x": 210,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 1,
+        "to": 9,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "離開迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 810,
+            "y": 330
+          },
+          {
+            "x": 810,
+            "y": 1290
+          },
+          {
+            "x": 510,
+            "y": 1290
+          }
+        ]
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 16,
+        "to": 17,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 410,
+            "y": 2265
+          }
+        ]
+      },
+      {
+        "from": 18,
+        "to": 19,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 620,
+            "y": 2395
+          }
+        ]
+      },
+      {
+        "from": 18,
+        "to": 20,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 825,
+            "y": 2395
+          }
+        ]
+      },
+      {
+        "from": 16,
+        "to": 18,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 720,
+            "y": 2265
+          }
+        ]
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 17,
+        "to": 14,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 410,
+            "y": 2590
+          },
+          {
+            "x": 90,
+            "y": 2590
+          },
+          {
+            "x": 90,
+            "y": 2005
+          }
+        ]
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 620,
+            "y": 2590
+          },
+          {
+            "x": 90,
+            "y": 2590
+          },
+          {
+            "x": 90,
+            "y": 2005
+          }
+        ]
+      },
+      {
+        "from": 20,
+        "to": 14,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 825,
+            "y": 2590
+          },
+          {
+            "x": 90,
+            "y": 2590
+          },
+          {
+            "x": 90,
+            "y": 2005
+          }
+        ]
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 405,
+            "y": 2705
+          }
+        ]
+      },
+      {
+        "from": 21,
+        "to": 23,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 635,
+            "y": 2705
+          }
+        ]
+      },
+      {
+        "from": 14,
+        "to": 21,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 930,
+            "y": 2005
+          },
+          {
+            "x": 930,
+            "y": 2640
+          },
+          {
+            "x": 510,
+            "y": 2640
+          }
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "進入迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 22,
+        "to": 10,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 405,
+            "y": 2900
+          },
+          {
+            "x": 50,
+            "y": 2900
+          },
+          {
+            "x": 50,
+            "y": 1485
+          }
+        ]
+      },
+      {
+        "from": 23,
+        "to": 10,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 635,
+            "y": 2900
+          },
+          {
+            "x": 50,
+            "y": 2900
+          },
+          {
+            "x": 50,
+            "y": 1485
+          }
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 24,
+        "to": 0,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 10,
+        "to": 25,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "離開迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 970,
+            "y": 1485
+          },
+          {
+            "x": 970,
+            "y": 2950
+          },
+          {
+            "x": 510,
+            "y": 2950
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [],
+  "structs": [
+    {
+      "id": 1,
+      "name": "Node",
+      "fields": [
+        {
+          "name": "val",
+          "type": "數字"
+        },
+        {
+          "name": "left",
+          "type": "指標",
+          "to": "Node"
+        },
+        {
+          "name": "right",
+          "type": "指標",
+          "to": "Node"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "7\n50 30 70 20 40 60 80\n2\n40 65",
+      "50\n30\n40\n找到了\n50\n70\n60\n沒有這本書",
+      "40：50 → 30 → 40；65：50 → 70 → 60，60 的左邊沒有書"
+    ],
+    [
+      "5\n1 2 3 4 5\n1\n5",
+      "1\n2\n3\n4\n5\n找到了",
+      "書號照大小放進去：排成一條，要比很多次"
+    ],
+    [
+      "6\n8 3 10 1 6 14\n2\n8 7",
+      "8\n找到了\n8\n3\n6\n沒有這本書",
+      "要找的就是根：只比一次"
+    ]
+  ]
+}

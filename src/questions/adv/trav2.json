@@ -1,0 +1,44 @@
+{
+  "title": "每一層有幾本書",
+  "question": "圖書館的查書系統把書號存成一棵二元搜尋樹（照順序放進去，第一本是根）。館員想知道這棵樹長得平不平均：第 1 層（根）有幾本、第 2 層有幾本、第 3 層有幾本……\n提示：一層一層走（BFS）。queue 一開始只放根；每一輪先看現在 queue 裡有幾個，那就是這一層有幾本，再把這幾個一個一個拿出來，把它們的左邊、右邊（有的話）排進去，排進去的就是下一層。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的書號，照順序放進樹裡。從第 1 層開始，每一層有幾本各輸出一行。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n50 30 70 20 40 60 80",
+      "output": "1\n2\n4",
+      "note": "每一層都滿"
+    },
+    {
+      "input": "5\n3 1 4 5 2",
+      "output": "1\n2\n2",
+      "note": "第 3 層是 2 和 5"
+    },
+    {
+      "input": "8\n8 3 10 1 6 14 4 7",
+      "output": "1\n2\n3\n2",
+      "note": ""
+    }
+  ],
+  "en": {
+    "title": "How many books on each level",
+    "question": "The library search system keeps book numbers in a binary search tree (put in in order; the first is the root). The librarian wants to see how even the tree is: how many books are on level 1 (the root), level 2, level 3, and so on.\nHint: go level by level (BFS). The queue starts with only the root. Each round, first see how many are in the queue now: that is how many books are on this level. Then take those out one by one and put their left and right (if they exist) in. Those make the next level.\nFirst input n (at most 20), then n different book numbers to put in the tree in order. Starting from level 1, output how many books each level has, one per line.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n50 30 70 20 40 60 80",
+        "output": "1\n2\n4",
+        "note": "Every level is full"
+      },
+      {
+        "input": "5\n3 1 4 5 2",
+        "output": "1\n2\n2",
+        "note": "Level 3 has 2 and 5"
+      },
+      {
+        "input": "8\n8 3 10 1 6 14 4 7",
+        "output": "1\n2\n3\n2",
+        "note": ""
+      }
+    ]
+  }
+}

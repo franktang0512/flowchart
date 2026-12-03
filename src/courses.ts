@@ -83,7 +83,10 @@ export const COURSES: Course[] = [
       // 樹、圖放在排序前面：heap sort 會用到樹，圖的 BFS 接著 queue 用
       // 遞迴放在樹、圖前面：走樹、DFS 都會用到
       { name: '遞迴', nameEn: 'Recursion', questions: ['adv/r_basic', 'adv/r1', 'adv/r2'] },
-      { name: '樹', nameEn: 'Trees', questions: ['adv/t_parent', 'adv/t_bin', 'adv/t1', 'adv/t_bst', 'adv/t_dfs', 'adv/t_bfs'] },
+      { name: '樹', nameEn: 'Trees', questions: ['adv/t_parent', 'adv/t_bin', 'adv/t1'] },
+      // 二元搜尋樹、走訪：array（val、lc、rc）或指標（Node*）都可以做，題目不限定
+      { name: '二元搜尋樹', nameEn: 'Binary search trees', questions: ['adv/t_bst', 'adv/bst1'] },
+      { name: '樹的走訪（DFS、BFS）', nameEn: 'Tree traversal (DFS, BFS)', questions: ['adv/t_dfs', 'adv/t_bfs', 'adv/trav1', 'adv/trav2'] },
       { name: '圖', nameEn: 'Graphs', questions: ['adv/gr1'] },
       { name: '排序', nameEn: 'Sorting', questions: ['adv/so_sel', 'adv/so1', 'adv/so2'] },
       { name: '搜尋', nameEn: 'Searching', questions: ['adv/se1'] },

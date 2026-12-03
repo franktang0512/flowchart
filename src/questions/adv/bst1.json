@@ -1,0 +1,44 @@
+{
+  "title": "圖書館找書",
+  "question": "圖書館的查書系統把書號存成一棵二元搜尋樹：每本書左邊的書號都比它小，右邊的都比它大。新書照順序一本一本放進去（第一本是根）：從根開始比，比較小往左、比較大往右，走到沒有書的地方就放在那裡。\n找書也是從根開始比：一樣就找到了，比較小往左、比較大往右，走到沒有書就是沒有這本書。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的書號。再輸入 m，接著輸入 m 個要找的書號。\n每找一本書，照順序把比過的書號各輸出一行，最後輸出「找到了」或「沒有這本書」。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n50 30 70 20 40 60 80\n2\n40 65",
+      "output": "50\n30\n40\n找到了\n50\n70\n60\n沒有這本書",
+      "note": "40：50 → 30 → 40；65：50 → 70 → 60，60 的左邊沒有書"
+    },
+    {
+      "input": "5\n1 2 3 4 5\n1\n5",
+      "output": "1\n2\n3\n4\n5\n找到了",
+      "note": "書號照大小放進去：排成一條，要比很多次"
+    },
+    {
+      "input": "6\n8 3 10 1 6 14\n2\n8 7",
+      "output": "8\n找到了\n8\n3\n6\n沒有這本書",
+      "note": "要找的就是根：只比一次"
+    }
+  ],
+  "en": {
+    "title": "Finding a library book",
+    "question": "The library search system keeps book numbers in a binary search tree: numbers to the left of a book are smaller, numbers to the right are bigger. New books go in one by one, in order (the first is the root): start at the root, go left if smaller, right if bigger, and put it where there is no book.\nFinding a book also starts at the root: if it is the same, it is found; go left if smaller, right if bigger; if there is no book there, the library does not have it.\nFirst input n (at most 20), then n different book numbers. Then input m, then m book numbers to find.\nFor each book you look for, output every book number you compared, one per line, in order, then output 找到了 (found) or 沒有這本書 (not here).",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n50 30 70 20 40 60 80\n2\n40 65",
+        "output": "50\n30\n40\n找到了\n50\n70\n60\n沒有這本書",
+        "note": "40: 50 → 30 → 40; 65: 50 → 70 → 60, and there is nothing left of 60"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n1\n5",
+        "output": "1\n2\n3\n4\n5\n找到了",
+        "note": "Books put in by size make one long line, so it takes many compares"
+      },
+      {
+        "input": "6\n8 3 10 1 6 14\n2\n8 7",
+        "output": "8\n找到了\n8\n3\n6\n沒有這本書",
+        "note": "The book is the root: one compare"
+      }
+    ]
+  }
+}
