@@ -519,7 +519,7 @@ export function toCpp(program: Stmt[], varList: VarInfo[], modules: ModuleProgra
     ...(code.some(l => l.includes("inputFloat")) ? [`${pad}float inputFloat;  // ${tmpNote}`] : []),
     ...(code.some(l => l.includes("inputText")) ? [`${pad}string inputText;  // ${tmpNote}`] : []),
   ];
-  const functions = modules.flatMap(m => {
+  const written = modules.map(m => {
     enter(m);
     stmts(m.body, 1);
     if (m.returns == '文字') uses.string = true;
@@ -527,9 +527,31 @@ export function toCpp(program: Stmt[], varList: VarInfo[], modules: ModuleProgra
     // 區域變數：寫在函式最上面，每次執行都重新從初始值開始，只有這個函式用得到
     const locals = [...localsOf(m).map(v => declLine(v, INDENT)), ...tmpDecls(code, INDENT)].filter(Boolean);
     const localPart = locals.length ? [`${INDENT}// ${t('區域變數：只有這個函式裡用得到', 'Local variables: only this function can use them')}`, ...locals, ''] : [];
-    return [`${retType(m)} ${m.name}(${paramCode(m)}) {`, ...localPart, ...code, '}', ''];
+    return { m, lines: [`${retType(m)} ${m.name}(${paramCode(m)}) {`, ...localPart, ...code, '}', ''] };
   });
   enter(null);
+  // 函式的順序：被執行的寫在前面（main 本來就在最後），就不用先宣告函式（C++17 / g++ 都可以）；
+  // 沒有互相執行時照模組的順序。自己執行自己（遞迴）不用宣告；兩個函式互相執行排不出前後，才在最前面宣告被執行到的那個
+  const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  /** 這個函式的程式裡執行了哪些別的函式（照出現的順序；p.insert( 這種是容器的函式，不算） */
+  const callsOf = (w: { m: ModuleProgram; lines: string[] }) => {
+    const text = w.lines.slice(1).join('\n');
+    return written.filter(o => o != w && new RegExp(`(?<![\\w.>])${escapeRe(o.m.name)}\\s*\\(`).test(text))
+      .sort((a, b) => text.search(new RegExp(`(?<![\\w.>])${escapeRe(a.m.name)}\\s*\\(`)) - text.search(new RegExp(`(?<![\\w.>])${escapeRe(b.m.name)}\\s*\\(`)));
+  };
+  const order: typeof written = [];
+  const visiting = new Set<typeof written[number]>();
+  const visit = (w: typeof written[number]) => {
+    if (order.includes(w) || visiting.has(w)) return;
+    visiting.add(w);
+    callsOf(w).forEach(visit);
+    visiting.delete(w);
+    order.push(w);
+  };
+  written.forEach(visit);
+  /** 寫在後面卻被前面的函式執行到的（互相執行）：要先宣告 */
+  const needProto = written.filter(w => order.some((o, k) => k < order.indexOf(w) && callsOf(o).includes(w)));
+  const functions = order.flatMap(w => w.lines);
   if (modules.some(m => m.params.some(p => p.type == '文字'))) uses.string = true;
 
   // 主流程的變數宣告在 main 裡面；勾了「全域」的宣告在 main 外面（每個函式都用得到）
@@ -592,8 +614,8 @@ export function toCpp(program: Stmt[], varList: VarInfo[], modules: ModuleProgra
     );
   }
   if (globalDecls.length) head.push('// ' + t('全域變數：main 和每個函式都用得到', 'Global variables: main and every function can use them'), ...globalDecls, '');
-  // 模組之間互相執行時，要先宣告才能用
-  const protos = modules.length > 1 ? [...modules.map(m => `${retType(m)} ${m.name}(${paramCode(m)});`), ''] : [];
+  // 兩個函式互相執行時，被執行到的要先宣告才能用
+  const protos = needProto.length ? [...needProto.map(w => `${retType(w.m)} ${w.m.name}(${paramCode(w.m)});`), ''] : [];
   return [...head, ...protos, ...functions, 'int main() {', ...decls, ...(decls.length ? [''] : []), ...body, `${INDENT}return 0;`, '}', ''].join('\n');
 }
 
