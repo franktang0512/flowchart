@@ -84,15 +84,15 @@ solutions/
 |  | [17_族譜往上找.json](adv/cpp/17_族譜往上找.json) | t1 | 每個人記上一代是誰，從要查的人一路往上走到 -1 |
 | 二元搜尋樹 | [18_基本操作｜二元搜尋樹：放進去、找找看（array）.json](adv/cpp/18_基本操作｜二元搜尋樹：放進去、找找看（array）.json) | t_bst | 第 i 個數字放在 val[i]，lc[i]、rc[i] 記左邊、右邊是第幾個（-1 是沒有）；放進去和找都從根（第 0 個）往下比 |
 |  | [18_基本操作｜二元搜尋樹：放進去、找找看（指標）.json](adv/cpp/18_基本操作｜二元搜尋樹：放進去、找找看（指標）.json) | t_bst | struct Node 有 val、left、right；放進去用 Node** pp 從 &root 往下走到 nullptr，再 *pp = new Node；找用 p 從 root 往下比 |
-|  | [19_圖書館找書（array）.json](adv/cpp/19_圖書館找書（array）.json) | bst1 | 跟基本操作一樣放進去；找書時每比一本就輸出它的書號，一樣就停（found 設為 1），走到 -1 就是沒有 |
+|  | [19_圖書館找書（vector）.json](adv/cpp/19_圖書館找書（vector）.json) | bst1 | vector<Node> tree 存每本書（val、left、right，-1 是沒有）；找書時每比一本就輸出它的書號，一樣就停，走到 -1 就是沒有 |
 |  | [19_圖書館找書（指標）.json](adv/cpp/19_圖書館找書（指標）.json) | bst1 | 跟基本操作一樣放進去；找書時 p 從 root 往下，每比一本就輸出 p->val，一樣就停，走到 nullptr 就是沒有 |
 | 樹的走訪（DFS、BFS） | [20_基本操作｜樹的走訪：前序、中序、後序（DFS）（array）.json](adv/cpp/20_基本操作｜樹的走訪：前序、中序、後序（DFS）（array）.json) | t_dfs | 跟上一題一樣放進去；前序、中序、後序各寫一個模組，參數是第幾個節點，-1 就什麼都不做 |
 |  | [20_基本操作｜樹的走訪：前序、中序、後序（DFS）（指標）.json](adv/cpp/20_基本操作｜樹的走訪：前序、中序、後序（DFS）（指標）.json) | t_dfs | 跟上一題一樣放進去；前序、中序、後序各寫一個模組，參數是 Node* p，p 是 nullptr 就什麼都不做 |
 |  | [21_基本操作｜樹的走訪：一層一層（BFS）（array）.json](adv/cpp/21_基本操作｜樹的走訪：一層一層（BFS）（array）.json) | t_bfs | 跟前面一樣放進去；queue 先放根（第 0 個），每次拿出最前面的輸出，再把左邊、右邊（不是 -1 的）排進去 |
 |  | [21_基本操作｜樹的走訪：一層一層（BFS）（指標）.json](adv/cpp/21_基本操作｜樹的走訪：一層一層（BFS）（指標）.json) | t_bfs | 跟前面一樣放進去；queue<Node*> 先放 root，每次拿出最前面的輸出，再把 left、right（不是 nullptr 的）排進去 |
-|  | [22_找書最多要比幾次（array）.json](adv/cpp/22_找書最多要比幾次（array）.json) | trav1 | height(i)：i 是 -1 回傳 0；不然算出左邊、右邊的高度，回傳比較大的加 1 |
+|  | [22_找書最多要比幾次（vector）.json](adv/cpp/22_找書最多要比幾次（vector）.json) | trav1 | height(i)：i 是 -1 回傳 0；不然算出 tree[i].left、tree[i].right 的高度，回傳比較大的加 1（tree 要勾全域） |
 |  | [22_找書最多要比幾次（指標）.json](adv/cpp/22_找書最多要比幾次（指標）.json) | trav1 | height(p)：p 是 nullptr 回傳 0；不然算出 p->left、p->right 的高度，回傳比較大的加 1 |
-|  | [23_每一層有幾本書（array）.json](adv/cpp/23_每一層有幾本書（array）.json) | trav2 | 一層一層走：每一輪先記下 queue 裡有幾個（k）輸出，再拿出 k 個、把它們的左右排進去 |
+|  | [23_每一層有幾本書（vector）.json](adv/cpp/23_每一層有幾本書（vector）.json) | trav2 | 一層一層走：queue 放節點是第幾個；每一輪先記下 queue 裡有幾個（k）輸出，再拿出 k 個、把 tree[cur].left、right（不是 -1 的）排進去 |
 |  | [23_每一層有幾本書（指標）.json](adv/cpp/23_每一層有幾本書（指標）.json) | trav2 | 一層一層走：queue<Node*> 每一輪先記下有幾個（k）輸出，再拿出 k 個、把 left、right 排進去 |
 | 圖 | [24_捷運最少坐幾站.json](adv/cpp/24_捷運最少坐幾站.json) | gr1 | BFS：從起點一層一層往外走，dist 記坐幾站到 |
 | 排序 | [25_基本操作｜選擇排序：每次挑最小的.json](adv/cpp/25_基本操作｜選擇排序：每次挑最小的.json) | so_sel | 第 i 輪：從 i 往後找最小的位置 m，再把 v[i] 跟 v[m] 交換 |

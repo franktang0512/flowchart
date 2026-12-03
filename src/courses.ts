@@ -84,7 +84,7 @@ export const COURSES: Course[] = [
       // 遞迴放在樹、圖前面：走樹、DFS 都會用到
       { name: '遞迴', nameEn: 'Recursion', questions: ['adv/r_basic', 'adv/r1', 'adv/r2'] },
       { name: '樹', nameEn: 'Trees', questions: ['adv/t_parent', 'adv/t_bin', 'adv/t1'] },
-      // 二元搜尋樹、走訪：array（val、lc、rc）或指標（Node*）都可以做，題目不限定
+      // 二元搜尋樹、走訪：題目不限定怎麼存；解答的基本操作用 array（val、lc、rc）和指標（Node*），生活題用 vector<Node> 和指標
       { name: '二元搜尋樹', nameEn: 'Binary search trees', questions: ['adv/t_bst', 'adv/bst1'] },
       { name: '樹的走訪（DFS、BFS）', nameEn: 'Tree traversal (DFS, BFS)', questions: ['adv/t_dfs', 'adv/t_bfs', 'adv/trav1', 'adv/trav2'] },
       { name: '圖', nameEn: 'Graphs', questions: ['adv/gr1'] },
