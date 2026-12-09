@@ -606,7 +606,7 @@ input, textarea, select, button {
     display: flex;
     flex-direction: column;
 }
-/* 程式碼（複製鈕疊在右上角） */
+/* 程式碼（不能選取、不能複製：學生要自己打一次） */
 .code_cpp_wrap {
     position: relative;
     flex: 1;
@@ -624,16 +624,8 @@ input, textarea, select, button {
     font-size: 0.95rem;
     line-height: 1.5;
     tab-size: 4;
-}
-.code_copy {
-    position: absolute;
-    top: 10px;
-    right: 14px;
-    border: 1px solid #555;
-    background: #2d3342;
-    color: #fff;
-    border-radius: 6px;
-    padding: 2px 12px;
+    user-select: none;
+    -webkit-user-select: none;
 }
 /* Blockly 的輸入框、下拉選單放的那一層：蓋滿整個畫面（跟 Blockly 算位置用的座標一樣），
    本身不擋滑鼠，裡面的輸入框、選單才可以點 */

@@ -1,6 +1,6 @@
 // 「看程式」：把目前的流程圖轉成程式給學生看（只能看、不能改）。
 // 學習目標是積木 → 畫成積木，可以切換 Scratch / Blockly 兩種外觀（跟全國賽練習網頁 individual_demo 一樣）；
-// 是 C++ 或 Python → 顯示程式碼，可以複製。
+// 是 C++ 或 Python → 顯示程式碼，不能複製（學生要自己打一次）。
 import { useEffect, useRef, useState } from 'react';
 import type { Diagram } from '../engine/diagram';
 import { FlowError } from '../engine/decoder';
@@ -152,21 +152,12 @@ function programOf(diagram: Diagram, modules: ModuleSource[]) {
 
 function CppCode({ diagram, vars, modules }: { diagram: Diagram; vars: VarInfo[]; modules: ModuleSource[] }) {
   const { program, modules: mods, error } = programOf(diagram, modules);
-  const [copied, setCopied] = useState(false);
   /** Python：大測資用 sys.stdin 讀（比 input() 快很多） */
   const [fast, setFast] = useState(false);
   if (!program) return <p className="run_error">{error}</p>;
   const code = isPython() ? toPython(program, vars, mods, { fastInput: fast }) : toCpp(program, vars, mods);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    }
-    catch {
-      alert(t('瀏覽器不允許複製，請自己選取程式碼再按 Ctrl+C。', 'The browser blocked copying. Select the code and press Ctrl+C.'));
-    }
-  };
+  // 不給複製：學生要照著自己打一次，離開這個網站才寫得出來（選不起來、Ctrl+C 和右鍵也擋掉）
+  const noCopy = (e: { preventDefault: () => void }) => e.preventDefault();
   // C++ 的名稱只能用英文（第三步改名時會擋；這裡提醒還留著中文名稱的舊作品）
   const badNames = [...vars.map(v => v.name), ...mods.flatMap(m => [m.name, ...m.params.map(p => p.name), ...(m.locals ?? []).map(v => v.name.trim()).filter(Boolean)])]
     .filter(n => cppNameProblem(n));
@@ -188,8 +179,7 @@ function CppCode({ diagram, vars, modules }: { diagram: Diagram; vars: VarInfo[]
         </p>
       )}
       <div className="code_cpp_wrap">
-        <button className="code_copy" onClick={copy}>{copied ? t('已複製', 'Copied') : t('複製', 'Copy')}</button>
-        <pre className="code_cpp"><code>{code}</code></pre>
+        <pre className="code_cpp" onCopy={noCopy} onCut={noCopy} onContextMenu={noCopy} onDragStart={noCopy}><code>{code}</code></pre>
       </div>
     </div>
   );
