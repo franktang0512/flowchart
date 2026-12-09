@@ -79,31 +79,31 @@ solutions/
 | 遞迴 | [12_基本操作｜遞迴：階乘.json](adv/cpp/12_基本操作｜遞迴：階乘.json) | r_basic | fact(n)：n 是 0 回傳 1（停下來的情況），不然回傳 n * fact(n - 1) |
 |  | [13_兔子一個月一個月變多（費氏數列）.json](adv/cpp/13_兔子一個月一個月變多（費氏數列）.json) | r1 | fib(n)：n 是 1 或 2 回傳 1，不然回傳 fib(n - 1) + fib(n - 2)；calls 是全域變數，一進到 fib 就加 1 |
 |  | [14_河內塔.json](adv/cpp/14_河內塔.json) | r2 | hanoi(n, from, to, via)：n - 1 個先搬到 via，n 號盤搬到 to，n - 1 個再從 via 搬到 to；n 是 0 什麼都不做 |
-| 樹 | [15_基本操作｜樹：用 array 記上一層.json](adv/cpp/15_基本操作｜樹：用%20array%20記上一層.json) | t_parent | parent 先全部設成 -1；接上去就記 parent[c]；找下一層就從 0 看到 n - 1 |
+| 樹 | [15_基本操作｜樹：用 L[]、R[] 記左右孩子.json](adv/cpp/15_基本操作｜樹：用%20L[]、R[]%20記左右孩子.json) | t_lr | 輸入每個點的 L、R，順便在 child 記誰當過孩子；child 是 0 的就是根；L、R 都是 -1 的是葉節點 |
 |  | [16_基本操作｜二元樹：用 array 一層一層存.json](adv/cpp/16_基本操作｜二元樹：用%20array%20一層一層存.json) | t_bin | 位置 i 的左孩子 2*i+1、右孩子 2*i+2，超過 n - 1 就是沒有；上一層 (i-1)/2 |
-|  | [17_族譜往上找.json](adv/cpp/17_族譜往上找.json) | t1 | 每個人記上一代是誰，從要查的人一路往上走到 -1 |
-| 二元搜尋樹 | [18_基本操作｜二元搜尋樹：放進去、找找看（array）.json](adv/cpp/18_基本操作｜二元搜尋樹：放進去、找找看（array）.json) | t_bst | insert(i, x) 把第 i 個數字放進樹；search(x) 從根往下比，回傳在第幾層（找不到回傳 0） |
-|  | [18_基本操作｜二元搜尋樹：放進去、找找看（指標）.json](adv/cpp/18_基本操作｜二元搜尋樹：放進去、找找看（指標）.json) | t_bst | insert(x) 用 Node** pp 從 &root 往下走到 nullptr，再 *pp = new Node；search(x) 用 p 從 root 往下比，回傳在第幾層（找不到回傳 0） |
-|  | [19_圖書館找書（vector）.json](adv/cpp/19_圖書館找書（vector）.json) | bst1 | insert(x) 把書放進 vector<Node> tree；search(x) 從根往下比，每比一本就輸出書號，最後輸出找到了或沒有這本書 |
-|  | [19_圖書館找書（指標）.json](adv/cpp/19_圖書館找書（指標）.json) | bst1 | insert(x) 把書放進樹；search(x) 用 p 從 root 往下比，每比一本就輸出 p->val，最後輸出找到了或沒有這本書 |
-| 樹的走訪（DFS、BFS） | [20_基本操作｜樹的走訪：前序、中序、後序（DFS）（array）.json](adv/cpp/20_基本操作｜樹的走訪：前序、中序、後序（DFS）（array）.json) | t_dfs | insert(i, x) 放進樹；前序、中序、後序各一個函式，參數是第幾個節點，-1 就什麼都不做 |
-|  | [20_基本操作｜樹的走訪：前序、中序、後序（DFS）（指標）.json](adv/cpp/20_基本操作｜樹的走訪：前序、中序、後序（DFS）（指標）.json) | t_dfs | insert(x) 放進樹；前序、中序、後序各一個函式，參數是 Node* p，p 是 nullptr 就什麼都不做 |
-|  | [21_基本操作｜樹的走訪：一層一層（BFS）（array）.json](adv/cpp/21_基本操作｜樹的走訪：一層一層（BFS）（array）.json) | t_bfs | insert(i, x) 放進樹；bfs() 用 queue 放節點是第幾個：先放根（0），每次拿出最前面的輸出，再把左邊、右邊（不是 -1 的）排進去 |
-|  | [21_基本操作｜樹的走訪：一層一層（BFS）（指標）.json](adv/cpp/21_基本操作｜樹的走訪：一層一層（BFS）（指標）.json) | t_bfs | insert(x) 放進樹；bfs() 用 queue<Node*>：先放 root，每次拿出最前面的輸出，再把 left、right（不是 nullptr 的）排進去 |
-|  | [22_找書最多要比幾次（vector）.json](adv/cpp/22_找書最多要比幾次（vector）.json) | trav1 | insert(x) 放進 vector<Node> tree；height(i)：i 是 -1 回傳 0，不然回傳左右比較高的加 1 |
-|  | [22_找書最多要比幾次（指標）.json](adv/cpp/22_找書最多要比幾次（指標）.json) | trav1 | insert(x) 放進樹；height(p)：p 是 nullptr 回傳 0，不然回傳 p->left、p->right 比較高的加 1 |
-|  | [23_每一層有幾本書（vector）.json](adv/cpp/23_每一層有幾本書（vector）.json) | trav2 | insert(x) 放進 vector<Node> tree；countLevels()：queue 放節點是第幾個，每一輪先輸出 queue 裡有幾個（k），再拿出 k 個、把左右排進去 |
-|  | [23_每一層有幾本書（指標）.json](adv/cpp/23_每一層有幾本書（指標）.json) | trav2 | insert(x) 放進樹；countLevels()：queue<Node*> 每一輪先輸出有幾個（k），再拿出 k 個、把 left、right 排進去 |
-| 圖 | [24_捷運最少坐幾站.json](adv/cpp/24_捷運最少坐幾站.json) | gr1 | BFS：從起點一層一層往外走，dist 記坐幾站到 |
-| 排序 | [25_基本操作｜選擇排序：每次挑最小的.json](adv/cpp/25_基本操作｜選擇排序：每次挑最小的.json) | so_sel | 第 i 輪：從 i 往後找最小的位置 m，再把 v[i] 跟 v[m] 交換 |
-|  | [26_整理手上的牌.json](adv/cpp/26_整理手上的牌.json) | so1 | 插入排序：從左邊找到第一個比新牌大的位置，插在那裡 |
-|  | [27_賽跑排名.json](adv/cpp/27_賽跑排名.json) | so2 | 把（秒數, 座號）放進 vector，由小到大排：秒數一樣就比座號 |
-| 搜尋 | [28_電腦猜你的數字.json](adv/cpp/28_電腦猜你的數字.json) | se1 | 二分搜尋：每次猜範圍正中間，太大就把最大改成猜的減 1，太小就把最小改成猜的加 1 |
-| 時間複雜度 | [29_數一數：迴圈跑幾次.json](adv/cpp/29_數一數：迴圈跑幾次.json) | c1 | 每跑一次就加 1：一層 n 次、兩層 n × n 次、砍半大約 log₂n 次 |
-|  | [30_一個一個找 vs 二分搜尋.json](adv/cpp/30_一個一個找%20vs%20二分搜尋.json) | c2 | 一個一個找：從 1 看到 x；二分搜尋：每看一次範圍少一半 |
-| 窮舉 | [31_自動販賣機投幣.json](adv/cpp/31_自動販賣機投幣.json) | b1 | 窮舉 50 元、10 元的枚數，5 元的枚數直接算出來看夠不夠 |
-|  | [32_忘記行李箱密碼.json](adv/cpp/32_忘記行李箱密碼.json) | b2 | 三層迴圈，右邊的從左邊的加 1 開始試，加起來是 s 就輸出 |
-| 貪心 | [33_收銀機找零.json](adv/cpp/33_收銀機找零.json) | g1 | 貪心：從大的硬幣開始，能找幾個就找幾個 |
-|  | [34_社團博覽會.json](adv/cpp/34_社團博覽會.json) | g2 | 貪心：照結束時間，開始時間不早於上一場結束就參加 |
-| 動態規劃 | [35_上樓梯.json](adv/cpp/35_上樓梯.json) | d1 | 走到第 i 階 = 從 i - 1 階走 1 階 + 從 i - 2 階走 2 階 |
-|  | [36_遊樂場代幣.json](adv/cpp/36_遊樂場代幣.json) | d2 | 湊出 i 點最少幾枚 = 最後一枚是 1、4 或 5 點，三種取最少 |
+| 樹的走訪（DFS、BFS） | [17_基本操作｜樹的走訪：前序、中序、後序（DFS）.json](adv/cpp/17_基本操作｜樹的走訪：前序、中序、後序（DFS）.json) | t_dfs | 前序、中序、後序各一個函式，參數是第幾號點，-1 就什麼都不做；三個只差在輸出 u 那一步放哪裡 |
+|  | [18_基本操作｜樹的走訪：一層一層（BFS）.json](adv/cpp/18_基本操作｜樹的走訪：一層一層（BFS）.json) | t_bfs | bfs()：queue 先放根 0，每次拿出最前面的 u 輸出，再把 L[u]、R[u]（不是 -1 的）放進去 |
+|  | [19_基本操作｜樹的高度.json](adv/cpp/19_基本操作｜樹的高度.json) | t_height | height(u)：u 是 -1 回傳 -1；不然算出左、右的高度，回傳比較大的加 1 |
+| 二元搜尋樹 | [20_基本操作｜二元搜尋樹：放進去、找找看（array）.json](adv/cpp/20_基本操作｜二元搜尋樹：放進去、找找看（array）.json) | t_bst | insert(i, x) 把第 i 個數字放進樹；has(x) 從根往下比，找到回傳 1、走到 -1 回傳 0 |
+|  | [20_基本操作｜二元搜尋樹：放進去、找找看（指標）.json](adv/cpp/20_基本操作｜二元搜尋樹：放進去、找找看（指標）.json) | t_bst | insert(x) 用 Node** pp 從 &root 往下走到 nullptr，再 *pp = new Node；has(x) 用 p 從 root 往下比，找到回傳 1、走到 nullptr 回傳 0 |
+|  | [21_基本操作｜二元搜尋樹：中序走訪由小到大（array）.json](adv/cpp/21_基本操作｜二元搜尋樹：中序走訪由小到大（array）.json) | bst_in | insert(i, x) 放進樹；inorder(i)：-1 就什麼都不做，不然先走左邊、輸出 val[i]、再走右邊 |
+|  | [21_基本操作｜二元搜尋樹：中序走訪由小到大（指標）.json](adv/cpp/21_基本操作｜二元搜尋樹：中序走訪由小到大（指標）.json) | bst_in | insert(x) 放進樹；inorder(p)：p 是 nullptr 就什麼都不做，不然先走左邊、輸出 p->val、再走右邊 |
+|  | [22_圖書館找書（vector）.json](adv/cpp/22_圖書館找書（vector）.json) | bst1 | insert(x) 把書放進 vector<Node> tree；search(x) 從根往下比，每比一本就輸出書號，最後輸出找到了或沒有這本書 |
+|  | [22_圖書館找書（指標）.json](adv/cpp/22_圖書館找書（指標）.json) | bst1 | insert(x) 把書放進樹；search(x) 用 p 從 root 往下比，每比一本就輸出 p->val，最後輸出找到了或沒有這本書 |
+| Heap | [23_基本操作｜Heap：一個一個放進去（往上換）.json](adv/cpp/23_基本操作｜Heap：一個一個放進去（往上換）.json) | heap_push | push(x)：放在 a[cnt]，再跟上一層 a[(i - 1) / 2] 比，比較大就交換，一直往上 |
+|  | [24_基本操作｜Heap：拿出最大的（往下換）.json](adv/cpp/24_基本操作｜Heap：拿出最大的（往下換）.json) | heap_pop | push(x) 往上換；pop()：最後一格搬到根、cnt 少 1，再跟比較大的孩子比，比較小就交換，一直往下 |
+|  | [25_急診室先看最嚴重的（array）.json](adv/cpp/25_急診室先看最嚴重的（array）.json) | er1 | 自己用 array 做 max-heap：push(x) 往上換；看診就輸出 a[0]，再 pop() 往下換；cnt 是 0 就輸出沒有病人 |
+|  | [25_急診室先看最嚴重的（priority_queue）.json](adv/cpp/25_急診室先看最嚴重的（priority_queue）.json) | er1 | priority_queue pq：大於 0 就放進去；0 就輸出 pq.top() 再拿掉，空的就輸出沒有病人 |
+| 圖 | [26_捷運最少坐幾站.json](adv/cpp/26_捷運最少坐幾站.json) | gr1 | BFS：從起點一層一層往外走，dist 記坐幾站到 |
+| 排序 | [27_基本操作｜選擇排序：每次挑最小的.json](adv/cpp/27_基本操作｜選擇排序：每次挑最小的.json) | so_sel | 第 i 輪：從 i 往後找最小的位置 m，再把 v[i] 跟 v[m] 交換 |
+|  | [28_整理手上的牌.json](adv/cpp/28_整理手上的牌.json) | so1 | 插入排序：從左邊找到第一個比新牌大的位置，插在那裡 |
+|  | [29_賽跑排名.json](adv/cpp/29_賽跑排名.json) | so2 | 把（秒數, 座號）放進 vector，由小到大排：秒數一樣就比座號 |
+| 搜尋 | [30_電腦猜你的數字.json](adv/cpp/30_電腦猜你的數字.json) | se1 | 二分搜尋：每次猜範圍正中間，太大就把最大改成猜的減 1，太小就把最小改成猜的加 1 |
+| 時間複雜度 | [31_數一數：迴圈跑幾次.json](adv/cpp/31_數一數：迴圈跑幾次.json) | c1 | 每跑一次就加 1：一層 n 次、兩層 n × n 次、砍半大約 log₂n 次 |
+|  | [32_一個一個找 vs 二分搜尋.json](adv/cpp/32_一個一個找%20vs%20二分搜尋.json) | c2 | 一個一個找：從 1 看到 x；二分搜尋：每看一次範圍少一半 |
+| 窮舉 | [33_自動販賣機投幣.json](adv/cpp/33_自動販賣機投幣.json) | b1 | 窮舉 50 元、10 元的枚數，5 元的枚數直接算出來看夠不夠 |
+|  | [34_忘記行李箱密碼.json](adv/cpp/34_忘記行李箱密碼.json) | b2 | 三層迴圈，右邊的從左邊的加 1 開始試，加起來是 s 就輸出 |
+| 貪心 | [35_收銀機找零.json](adv/cpp/35_收銀機找零.json) | g1 | 貪心：從大的硬幣開始，能找幾個就找幾個 |
+|  | [36_社團博覽會.json](adv/cpp/36_社團博覽會.json) | g2 | 貪心：照結束時間，開始時間不早於上一場結束就參加 |
+| 動態規劃 | [37_上樓梯.json](adv/cpp/37_上樓梯.json) | d1 | 走到第 i 階 = 從 i - 1 階走 1 階 + 從 i - 2 階走 2 階 |
+|  | [38_遊樂場代幣.json](adv/cpp/38_遊樂場代幣.json) | d2 | 湊出 i 點最少幾枚 = 最後一枚是 1、4 或 5 點，三種取最少 |

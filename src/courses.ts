@@ -83,10 +83,14 @@ export const COURSES: Course[] = [
       // 樹、圖放在排序前面：heap sort 會用到樹，圖的 BFS 接著 queue 用
       // 遞迴放在樹、圖前面：走樹、DFS 都會用到
       { name: '遞迴', nameEn: 'Recursion', questions: ['adv/r_basic', 'adv/r1', 'adv/r2'] },
-      { name: '樹', nameEn: 'Trees', questions: ['adv/t_parent', 'adv/t_bin', 'adv/t1'] },
-      // 二元搜尋樹、走訪：題目不限定怎麼存；解答的基本操作用 array（val、lc、rc）和指標（Node*），生活題用 vector<Node> 和指標
-      { name: '二元搜尋樹', nameEn: 'Binary search trees', questions: ['adv/t_bst', 'adv/bst1'] },
-      { name: '樹的走訪（DFS、BFS）', nameEn: 'Tree traversal (DFS, BFS)', questions: ['adv/t_dfs', 'adv/t_bfs', 'adv/trav1', 'adv/trav2'] },
+      // 樹的四個單元照上課簡報的順序：存法（L[]、R[]、一維陣列）→ 走訪 → BST → heap（heap sort 留到排序）
+      // 走訪題直接輸入每個點的 L、R（0 號是根），不用先建 BST
+      { name: '樹', nameEn: 'Trees', questions: ['adv/t_lr', 'adv/t_bin'] },
+      { name: '樹的走訪（DFS、BFS）', nameEn: 'Tree traversal (DFS, BFS)', questions: ['adv/t_dfs', 'adv/t_bfs', 'adv/t_height'] },
+      // 二元搜尋樹：題目不限定怎麼存；解答給 array（val、lc、rc）和指標（Node*）兩種，生活題用 vector<Node> 和指標
+      { name: '二元搜尋樹', nameEn: 'Binary search trees', questions: ['adv/t_bst', 'adv/bst_in', 'adv/bst1'] },
+      // heap：基本操作自己用 array 做（往上換、往下換）；生活題解答給 priority_queue 和 array 兩種
+      { name: 'Heap', nameEn: 'Heap', questions: ['adv/heap_push', 'adv/heap_pop', 'adv/er1'] },
       { name: '圖', nameEn: 'Graphs', questions: ['adv/gr1'] },
       { name: '排序', nameEn: 'Sorting', questions: ['adv/so_sel', 'adv/so1', 'adv/so2'] },
       { name: '搜尋', nameEn: 'Searching', questions: ['adv/se1'] },

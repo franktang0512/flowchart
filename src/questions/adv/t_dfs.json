@@ -1,43 +1,43 @@
 {
   "title": "基本操作｜樹的走訪：前序、中序、後序（DFS）",
-  "question": "二元搜尋樹（BST）是一種二元樹：每個節點左邊的數字都比它小，右邊的都比它大。把數字照順序一個一個放進去（第一個是根）：從根開始比，比較小往左走、比較大往右走，走到沒有節點的地方就放在那裡。\n走訪就是把每個節點都看一次。先往下走到底再回頭的走法叫深度優先（DFS），依「什麼時候輸出自己」分成三種：\n前序：先輸出自己，再走左邊、再走右邊\n中序：先走左邊，再輸出自己，再走右邊\n後序：先走左邊、再走右邊，最後輸出自己\n提示：「走一棵樹」可以寫成一個模組（函式），走左邊、右邊就是再執行自己（遞迴）；沒有節點就什麼都不做。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的整數，照順序放進 BST。先輸出前序、再輸出中序、最後輸出後序，每個數字各輸出一行。\n想想看：中序輸出的數字有什麼特別？",
+  "question": "幫每個點編號 0 到 n - 1，用兩個 array 記它的孩子：L[u] 是 u 的左孩子、R[u] 是 u 的右孩子，沒有就是 -1。例如上課的樹（A=0、B=1、C=2、D=3、E=4、F=5）：L[0] = 1、R[0] = 2 就是 A 的左孩子是 B、右孩子是 C。\n走訪就是把每個點都看一次。前、中、後指的是「根」什麼時候輸出：\n前序：根 → 左 → 右\n中序：左 → 根 → 右\n後序：左 → 右 → 根\n提示：寫一個函式 preorder(u)：u 是 -1 就什麼都不做；不然輸出 u，再 preorder(L[u])、preorder(R[u])。中序、後序只要把輸出那一步移到中間或最後。\n第一行輸入 n（不超過 20），接下來 n 行，第 i 行（從 0 號開始）是 i 號的 L 和 R。0 號是根。先輸出前序、再輸出中序、最後輸出後序，每個點的編號一行。",
   "array": [],
   "test_case": [
     {
-      "input": "7\n50 30 70 20 40 60 80",
-      "output": "50\n30\n20\n40\n70\n60\n80\n20\n30\n40\n50\n60\n70\n80\n20\n40\n30\n60\n80\n70\n50",
-      "note": "左右都滿的樹"
+      "input": "6\n1 2\n3 4\n-1 5\n-1 -1\n-1 -1\n-1 -1",
+      "output": "0\n1\n3\n4\n2\n5\n3\n1\n4\n0\n2\n5\n3\n4\n1\n5\n2\n0",
+      "note": "上課的樹：前序 A B D E C F、中序 D B E A C F、後序 D E B F C A"
     },
     {
-      "input": "5\n3 1 4 5 2",
-      "output": "3\n1\n2\n4\n5\n1\n2\n3\n4\n5\n2\n1\n5\n4\n3",
-      "note": "2 在 1 的右邊"
+      "input": "7\n1 2\n3 -1\n4 5\n-1 -1\n-1 6\n-1 -1\n-1 -1",
+      "output": "0\n1\n3\n2\n4\n6\n5\n3\n1\n0\n4\n6\n2\n5\n3\n1\n6\n4\n5\n2\n0",
+      "note": "上課練習的樹（A～G，G 是 E 的右孩子）"
     },
     {
-      "input": "4\n4 3 2 1",
-      "output": "4\n3\n2\n1\n1\n2\n3\n4\n1\n2\n3\n4",
-      "note": "一直比較小，全部往左排成一條"
+      "input": "1\n-1 -1",
+      "output": "0\n0\n0",
+      "note": "只有根"
     }
   ],
   "en": {
     "title": "Basics | Tree traversal: preorder, inorder, postorder (DFS)",
-    "question": "A binary search tree (BST) is a binary tree where everything to the left of a node is smaller than it, and everything to the right is bigger. Put the numbers in one by one, in order (the first one is the root): start at the root; if the new number is smaller go left, if bigger go right; when there is no node there, put it there.\nTraversal means visiting every node once. Going all the way down before coming back is depth-first search (DFS). There are three kinds, by when you output the node itself:\nPreorder: output the node, then the left side, then the right side\nInorder: the left side, then output the node, then the right side\nPostorder: the left side, then the right side, then output the node\nHint: \"visit a tree\" can be a module (function). Visiting the left and right sides means running itself again (recursion). If there is no node, do nothing.\nFirst input n (at most 20), then n different whole numbers to put in the BST in order. Output preorder, then inorder, then postorder, one number per line.\nThink: what is special about the inorder output?",
+    "question": "Number the points 0 to n - 1 and keep their children in two arrays: L[u] is the left child of u, R[u] is the right child of u, and -1 means none. For example, in the class tree (A=0, B=1, C=2, D=3, E=4, F=5), L[0] = 1 and R[0] = 2 mean the left child of A is B and the right child is C.\nTraversal means visiting every point once. Pre, in and post tell when the root is output:\nPreorder: root → left → right\nInorder: left → root → right\nPostorder: left → right → root\nHint: write a function preorder(u): if u is -1, do nothing; otherwise output u, then preorder(L[u]) and preorder(R[u]). For inorder and postorder, just move the output step to the middle or the end.\nFirst input n (at most 20). Then n lines: line i (starting from 0) has L and R of point i. Point 0 is the root. Output preorder, then inorder, then postorder, one point number per line.",
     "array": [],
     "test_case": [
       {
-        "input": "7\n50 30 70 20 40 60 80",
-        "output": "50\n30\n20\n40\n70\n60\n80\n20\n30\n40\n50\n60\n70\n80\n20\n40\n30\n60\n80\n70\n50",
-        "note": "A full tree"
+        "input": "6\n1 2\n3 4\n-1 5\n-1 -1\n-1 -1\n-1 -1",
+        "output": "0\n1\n3\n4\n2\n5\n3\n1\n4\n0\n2\n5\n3\n4\n1\n5\n2\n0",
+        "note": "The class tree: preorder A B D E C F, inorder D B E A C F, postorder D E B F C A"
       },
       {
-        "input": "5\n3 1 4 5 2",
-        "output": "3\n1\n2\n4\n5\n1\n2\n3\n4\n5\n2\n1\n5\n4\n3",
-        "note": "2 is to the right of 1"
+        "input": "7\n1 2\n3 -1\n4 5\n-1 -1\n-1 6\n-1 -1\n-1 -1",
+        "output": "0\n1\n3\n2\n4\n6\n5\n3\n1\n0\n4\n6\n2\n5\n3\n1\n6\n4\n5\n2\n0",
+        "note": "The practice tree from class (A to G; G is the right child of E)"
       },
       {
-        "input": "4\n4 3 2 1",
-        "output": "4\n3\n2\n1\n1\n2\n3\n4\n1\n2\n3\n4",
-        "note": "Each one is smaller, so they all go left in one line"
+        "input": "1\n-1 -1",
+        "output": "0\n0\n0",
+        "note": "Only the root"
       }
     ]
   }

@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜樹的高度",
+  "question": "幫每個點編號 0 到 n - 1，用兩個 array 記它的孩子：L[u] 是 u 的左孩子、R[u] 是 u 的右孩子，沒有就是 -1。例如上課的樹（A=0、B=1、C=2、D=3、E=4、F=5）：L[0] = 1、R[0] = 2 就是 A 的左孩子是 B、右孩子是 C。\n樹的高度是從根往下最長的路有幾條邊，所以只有一個點的樹高度是 0。\n提示：寫一個有回傳值的函式 height(u)：u 是 -1（空的樹）回傳 -1；不然回傳 height(L[u])、height(R[u]) 比較大的那個再加 1。\n第一行輸入 n（不超過 20），接下來 n 行，第 i 行（從 0 號開始）是 i 號的 L 和 R。0 號是根。輸出樹的高度。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "6\n1 2\n3 4\n-1 5\n-1 -1\n-1 -1\n-1 -1",
+      "output": "2",
+      "note": "最長的路 A → B → D 有 2 條邊"
+    },
+    {
+      "input": "7\n1 2\n3 -1\n4 5\n-1 -1\n-1 6\n-1 -1\n-1 -1",
+      "output": "3",
+      "note": "最長的路 A → C → E → G 有 3 條邊"
+    },
+    {
+      "input": "1\n-1 -1",
+      "output": "0",
+      "note": "只有根：高度 0"
+    }
+  ],
+  "en": {
+    "title": "Basics | The height of a tree",
+    "question": "Number the points 0 to n - 1 and keep their children in two arrays: L[u] is the left child of u, R[u] is the right child of u, and -1 means none. For example, in the class tree (A=0, B=1, C=2, D=3, E=4, F=5), L[0] = 1 and R[0] = 2 mean the left child of A is B and the right child is C.\nThe height of a tree is how many edges the longest path down from the root has, so a tree with only one point has height 0.\nHint: write a function height(u) that returns a value: if u is -1 (an empty tree), return -1; otherwise return the bigger of height(L[u]) and height(R[u]), plus 1.\nFirst input n (at most 20). Then n lines: line i (starting from 0) has L and R of point i. Point 0 is the root. Output the height of the tree.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "6\n1 2\n3 4\n-1 5\n-1 -1\n-1 -1\n-1 -1",
+        "output": "2",
+        "note": "The longest path A → B → D has 2 edges"
+      },
+      {
+        "input": "7\n1 2\n3 -1\n4 5\n-1 -1\n-1 6\n-1 -1\n-1 -1",
+        "output": "3",
+        "note": "The longest path A → C → E → G has 3 edges"
+      },
+      {
+        "input": "1\n-1 -1",
+        "output": "0",
+        "note": "Only the root: height 0"
+      }
+    ]
+  }
+}

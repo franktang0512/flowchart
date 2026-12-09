@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜樹：用 L[]、R[] 記左右孩子",
+  "question": "幫每個點編號 0 到 n - 1，用兩個 array 記它的孩子：L[u] 是 u 的左孩子、R[u] 是 u 的右孩子，沒有就是 -1。例如上課的樹（A=0、B=1、C=2、D=3、E=4、F=5）：L[0] = 1、R[0] = 2 就是 A 的左孩子是 B、右孩子是 C。\n根是最上面的點，它不是任何人的孩子；葉節點是沒有孩子的點（L、R 都是 -1）。\n第一行輸入 n（不超過 20），接下來 n 行，第 i 行（從 0 號開始）是 i 號的 L 和 R。先輸出根，再由小到大輸出所有葉節點，每個一行。\n提示：多開一個 array 記「誰當過別人的孩子」，沒當過的就是根。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "6\n1 2\n3 4\n-1 5\n-1 -1\n-1 -1\n-1 -1",
+      "output": "0\n3\n4\n5",
+      "note": "上課的樹：0 號（A）是根，3、4、5（D、E、F）是葉節點"
+    },
+    {
+      "input": "5\n-1 -1\n3 0\n-1 -1\n-1 -1\n1 2",
+      "output": "4\n0\n2\n3",
+      "note": "4 號沒有出現在任何人的 L、R 裡，所以 4 號是根"
+    },
+    {
+      "input": "1\n-1 -1",
+      "output": "0\n0",
+      "note": "只有一個點：它是根，也是葉節點"
+    }
+  ],
+  "en": {
+    "title": "Basics | Tree: keep left and right children in L[] and R[]",
+    "question": "Number the points 0 to n - 1 and keep their children in two arrays: L[u] is the left child of u, R[u] is the right child of u, and -1 means none. For example, in the class tree (A=0, B=1, C=2, D=3, E=4, F=5), L[0] = 1 and R[0] = 2 mean the left child of A is B and the right child is C.\nThe root is the point at the top: it is nobody's child. A leaf is a point with no children (L and R are both -1).\nFirst input n (at most 20). Then n lines: line i (starting from 0) has L and R of point i. Output the root first, then all the leaves from small to big, one per line.\nHint: use one more array to mark who is somebody's child. The one that is not is the root.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "6\n1 2\n3 4\n-1 5\n-1 -1\n-1 -1\n-1 -1",
+        "output": "0\n3\n4\n5",
+        "note": "The class tree: 0 (A) is the root; 3, 4, 5 (D, E, F) are leaves"
+      },
+      {
+        "input": "5\n-1 -1\n3 0\n-1 -1\n-1 -1\n1 2",
+        "output": "4\n0\n2\n3",
+        "note": "4 is not in anyone's L or R, so 4 is the root"
+      },
+      {
+        "input": "1\n-1 -1",
+        "output": "0\n0",
+        "note": "Only one point: it is the root and also a leaf"
+      }
+    ]
+  }
+}

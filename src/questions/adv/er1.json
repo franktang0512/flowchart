@@ -1,0 +1,44 @@
+{
+  "title": "急診室先看最嚴重的",
+  "question": "急診室不是先來先看，而是最嚴重的先看。醫院的系統依序收到 n 個數字：\n大於 0 的數字 x：來了一位病人，嚴重程度是 x（數字越大越嚴重）\n0：醫生看下一位，輸出他的嚴重程度；沒有病人就輸出 沒有病人\n提示：用 max-heap（C++ 的 priority_queue）放病人，最嚴重的一定在最上面。\n第一行輸入 n（不超過 20），接著輸入 n 個數字。每次醫生看診的結果各輸出一行。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n5 2 0 8 0 0 0",
+      "output": "5\n8\n2\n沒有病人",
+      "note": "5、2 來了，先看 5；8 來了先看 8，再看 2；沒有人了"
+    },
+    {
+      "input": "6\n3 9 4 0 0 0",
+      "output": "9\n4\n3",
+      "note": "最嚴重的先看"
+    },
+    {
+      "input": "5\n0 7 7 0 0",
+      "output": "沒有病人\n7\n7",
+      "note": "一開始沒有病人；一樣嚴重的都要看"
+    }
+  ],
+  "en": {
+    "title": "The emergency room sees the most serious first",
+    "question": "In an emergency room, it is not first come, first served: the most serious patient goes first. The hospital system gets n numbers in order:\nA number x bigger than 0: a patient comes, and how serious it is is x (bigger means more serious)\n0: the doctor sees the next patient. Output how serious it is. If there is nobody, output 沒有病人 (no patient)\nHint: keep the patients in a max-heap (priority_queue in C++). The most serious one is always on top.\nFirst input n (at most 20), then n numbers. Output each time the doctor sees someone, one per line.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n5 2 0 8 0 0 0",
+        "output": "5\n8\n2\n沒有病人",
+        "note": "5 and 2 come, 5 goes first; 8 comes and goes next, then 2; then nobody is left"
+      },
+      {
+        "input": "6\n3 9 4 0 0 0",
+        "output": "9\n4\n3",
+        "note": "The most serious one goes first"
+      },
+      {
+        "input": "5\n0 7 7 0 0",
+        "output": "沒有病人\n7\n7",
+        "note": "Nobody is there at first; two people can be just as serious"
+      }
+    ]
+  }
+}

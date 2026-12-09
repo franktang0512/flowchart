@@ -1,0 +1,383 @@
+{
+  "app": "flowchart-worksheet",
+  "version": 1,
+  "savedAt": "2026-11-16T00:00:00.000Z",
+  "question": "adv/er1",
+  "questionTitle": "急診室先看最嚴重的",
+  "page": 2,
+  "student": {
+    "className": "",
+    "number": "",
+    "name": ""
+  },
+  "step1": {
+    "note": "priority_queue pq：大於 0 就放進去；0 就輸出 pq.top() 再拿掉，空的就輸出沒有病人",
+    "hint": "n：幾個數字；x：病人的嚴重程度或 0；pq：等著看診的病人",
+    "hint2": "每次看診的嚴重程度"
+  },
+  "variables": [
+    {
+      "desc": "等著看診的病人（最嚴重的在最上面）",
+      "name": "pq",
+      "type": "優先佇列",
+      "init": "數字"
+    },
+    {
+      "desc": "幾個數字",
+      "name": "n",
+      "type": "數字",
+      "init": "0"
+    },
+    {
+      "desc": "嚴重程度（0 是看下一位）",
+      "name": "x",
+      "type": "數字",
+      "init": "0"
+    }
+  ],
+  "flowchart": {
+    "nodes": [
+      {
+        "x": 450,
+        "y": 160,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 n",
+        "figure": "Parallelogram",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 415,
+        "y": 290,
+        "w": 190,
+        "h": 80,
+        "text": "for (int k = 0; k < n; k++)",
+        "figure": "For_Loop",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "x": 450,
+        "y": 420,
+        "w": 120,
+        "h": 80,
+        "text": "輸入 x",
+        "figure": "Parallelogram",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "x": 450,
+        "y": 550,
+        "w": 120,
+        "h": 80,
+        "text": "x > 0",
+        "figure": "Diamond",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "x": 360,
+        "y": 680,
+        "w": 120,
+        "h": 80,
+        "text": " pq 放入 x",
+        "figure": "Rectangle",
+        "variables": [
+          "pq",
+          "x"
+        ],
+        "data": ""
+      },
+      {
+        "x": 650,
+        "y": 680,
+        "w": 180,
+        "h": 80,
+        "text": "pq.empty()",
+        "figure": "Diamond",
+        "variables": [
+          "pq"
+        ]
+      },
+      {
+        "x": 540,
+        "y": 810,
+        "w": 170,
+        "h": 80,
+        "text": "輸出 \"沒有病人\"",
+        "figure": "Parallelogram",
+        "variables": []
+      },
+      {
+        "x": 775,
+        "y": 810,
+        "w": 150,
+        "h": 80,
+        "text": "輸出 pq.top()",
+        "figure": "Parallelogram",
+        "variables": [
+          "pq"
+        ]
+      },
+      {
+        "x": 790,
+        "y": 940,
+        "w": 120,
+        "h": 80,
+        "text": " pq 取出",
+        "figure": "Rectangle",
+        "variables": [
+          "pq"
+        ],
+        "data": ""
+      },
+      {
+        "x": 450,
+        "y": 30,
+        "w": 120,
+        "h": 80,
+        "text": "開始",
+        "figure": "Circle",
+        "variables": []
+      },
+      {
+        "x": 450,
+        "y": 1120,
+        "w": 120,
+        "h": 80,
+        "text": "結束",
+        "figure": "Circle",
+        "variables": []
+      }
+    ],
+    "links": [
+      {
+        "from": 3,
+        "to": 4,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 420,
+            "y": 590
+          }
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "anchorFrom": 0,
+        "anchorTo": 1,
+        "text": "真",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 625,
+            "y": 720
+          }
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 850,
+            "y": 720
+          }
+        ]
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "假",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 740,
+            "y": 590
+          }
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "進入迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 4,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 420,
+            "y": 1045
+          },
+          {
+            "x": 50,
+            "y": 1045
+          },
+          {
+            "x": 50,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 625,
+            "y": 1045
+          },
+          {
+            "x": 50,
+            "y": 1045
+          },
+          {
+            "x": 50,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 8,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 0,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 850,
+            "y": 1045
+          },
+          {
+            "x": 50,
+            "y": 1045
+          },
+          {
+            "x": 50,
+            "y": 330
+          }
+        ]
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 9,
+        "to": 0,
+        "anchorFrom": 3,
+        "anchorTo": 1,
+        "text": "",
+        "mode": "straight",
+        "bends": [],
+        "points": []
+      },
+      {
+        "from": 1,
+        "to": 10,
+        "anchorFrom": 2,
+        "anchorTo": 1,
+        "text": "離開迴圈",
+        "mode": "straight",
+        "bends": [],
+        "points": [
+          {
+            "x": 970,
+            "y": 330
+          },
+          {
+            "x": 970,
+            "y": 1095
+          },
+          {
+            "x": 510,
+            "y": 1095
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [],
+  "structs": [],
+  "cases": [
+    [
+      "7\n5 2 0 8 0 0 0",
+      "5\n8\n2\n沒有病人",
+      "5、2 來了，先看 5；8 來了先看 8，再看 2；沒有人了"
+    ],
+    [
+      "6\n3 9 4 0 0 0",
+      "9\n4\n3",
+      "最嚴重的先看"
+    ],
+    [
+      "5\n0 7 7 0 0",
+      "沒有病人\n7\n7",
+      "一開始沒有病人；一樣嚴重的都要看"
+    ]
+  ]
+}

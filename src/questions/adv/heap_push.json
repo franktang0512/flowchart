@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜Heap：一個一個放進去（往上換）",
+  "question": "max-heap 是一棵「上一層一定不比下一層小」的二元樹，所以最大的一定在根。它像「一維陣列存樹」一樣放在 array a 裡：a[0] 是根，位置 i 的上一層在 (i - 1) / 2，孩子在 2 * i + 1、2 * i + 2。\n放進一個數字（往上換）：先放在最後一格，再跟上一層比，比上一層大就交換，一直換到根或不比上一層大為止。\n第一行輸入 n（不超過 20），接著輸入 n 個數字，照順序放進 max-heap。輸出最後的 a[0]～a[n - 1]，每個數字一行。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "9\n17 3 2 1 100 7 19 36 25",
+      "output": "100\n36\n19\n25\n3\n2\n7\n1\n17",
+      "note": "上課的例子：100 一路換到根"
+    },
+    {
+      "input": "5\n20 50 10 40 30",
+      "output": "50\n40\n10\n20\n30",
+      "note": "上課練習：50 和 20 交換、40 和 20 交換，30 不用換"
+    },
+    {
+      "input": "3\n1 2 3",
+      "output": "3\n1\n2",
+      "note": "每一個都比根大，每次都換到根"
+    }
+  ],
+  "en": {
+    "title": "Basics | Heap: put numbers in one by one (move up)",
+    "question": "A max-heap is a binary tree where a point is never smaller than the points under it, so the biggest one is always the root. It is kept in an array a, like the level-by-level array tree: a[0] is the root, the point above place i is at (i - 1) / 2, and its children are at 2 * i + 1 and 2 * i + 2.\nTo put a number in (move up): put it in the last place, then compare it with the point above. If it is bigger, swap them. Keep going until it is the root or not bigger.\nFirst input n (at most 20), then n numbers to put in the max-heap in order. Output a[0] to a[n - 1] at the end, one number per line.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "9\n17 3 2 1 100 7 19 36 25",
+        "output": "100\n36\n19\n25\n3\n2\n7\n1\n17",
+        "note": "The class example: 100 moves all the way up to the root"
+      },
+      {
+        "input": "5\n20 50 10 40 30",
+        "output": "50\n40\n10\n20\n30",
+        "note": "The practice from class: 50 swaps with 20, 40 swaps with 20, 30 stays"
+      },
+      {
+        "input": "3\n1 2 3",
+        "output": "3\n1\n2",
+        "note": "Each new one is bigger than the root, so it moves up to the root"
+      }
+    ]
+  }
+}

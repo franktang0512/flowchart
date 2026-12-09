@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜Heap：拿出最大的（往下換）",
+  "question": "max-heap 是一棵「上一層一定不比下一層小」的二元樹，所以最大的一定在根。它像「一維陣列存樹」一樣放在 array a 裡：a[0] 是根，位置 i 的上一層在 (i - 1) / 2，孩子在 2 * i + 1、2 * i + 2。\n放進一個數字（往上換）：先放在最後一格，再跟上一層比，比上一層大就交換，一直換到根或不比上一層大為止。\n拿出最大的（往下換）：根就是最大的。把最後一格搬到根、少一格，再跟比較大的孩子比，比孩子小就交換，一直換到沒有孩子或不比孩子小為止。\n第一行輸入 n（不超過 20），接著輸入 n 個數字，照順序放進 max-heap。再輸入 m，拿出最大的 m 次。輸出最後 heap 裡的 a[0]、a[1]……，每個數字一行。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "5\n20 50 10 40 30\n1",
+      "output": "40\n30\n10\n20",
+      "note": "上課練習：拿掉 50，30 補到根，再跟比較大的孩子 40 交換"
+    },
+    {
+      "input": "9\n17 3 2 1 100 7 19 36 25\n2",
+      "output": "25\n17\n19\n1\n3\n2\n7",
+      "note": "上課的例子：拿掉 100、36"
+    },
+    {
+      "input": "2\n5 9\n1",
+      "output": "5",
+      "note": "拿掉 9，只剩 5"
+    }
+  ],
+  "en": {
+    "title": "Basics | Heap: take out the biggest (move down)",
+    "question": "A max-heap is a binary tree where a point is never smaller than the points under it, so the biggest one is always the root. It is kept in an array a, like the level-by-level array tree: a[0] is the root, the point above place i is at (i - 1) / 2, and its children are at 2 * i + 1 and 2 * i + 2.\nTo put a number in (move up): put it in the last place, then compare it with the point above. If it is bigger, swap them. Keep going until it is the root or not bigger.\nTo take out the biggest (move down): the root is the biggest. Move the last one to the root and make the heap one shorter. Then compare it with its bigger child; if it is smaller, swap them. Keep going until it has no child or is not smaller.\nFirst input n (at most 20), then n numbers to put in the max-heap in order. Then input m and take out the biggest m times. Output what is left in the heap: a[0], a[1], …, one number per line.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "5\n20 50 10 40 30\n1",
+        "output": "40\n30\n10\n20",
+        "note": "The practice from class: 50 is taken out, 30 moves to the root, then swaps with the bigger child 40"
+      },
+      {
+        "input": "9\n17 3 2 1 100 7 19 36 25\n2",
+        "output": "25\n17\n19\n1\n3\n2\n7",
+        "note": "The class example: 100 and 36 are taken out"
+      },
+      {
+        "input": "2\n5 9\n1",
+        "output": "5",
+        "note": "9 is taken out, only 5 is left"
+      }
+    ]
+  }
+}

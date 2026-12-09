@@ -1,0 +1,44 @@
+{
+  "title": "基本操作｜二元搜尋樹：中序走訪由小到大",
+  "question": "二元搜尋樹（BST）：每個節點左邊的數字都比它小，右邊的都比它大。把數字照順序一個一個放進去（第一個是根）：每次都從根開始比，比較小往左、比較大往右，走到空位就放下。\n中序走訪（左 → 根 → 右）BST，輸出的數字剛好由小到大。\n第一行輸入 n（不超過 20），接著輸入 n 個不重複的整數，照順序放進 BST。輸出中序走訪的結果，每個數字一行。",
+  "array": [],
+  "test_case": [
+    {
+      "input": "7\n45 20 60 10 30 50 70",
+      "output": "10\n20\n30\n45\n50\n60\n70",
+      "note": "上課練習：剛好填滿的樹"
+    },
+    {
+      "input": "6\n50 30 70 20 40 80",
+      "output": "20\n30\n40\n50\n70\n80",
+      "note": "上課的例子"
+    },
+    {
+      "input": "5\n5 4 3 2 1",
+      "output": "1\n2\n3\n4\n5",
+      "note": "一直比較小，全部往左排成一條"
+    }
+  ],
+  "en": {
+    "title": "Basics | Binary search tree: inorder is small to big",
+    "question": "In a binary search tree (BST), everything to the left of a node is smaller and everything to the right is bigger. Put the numbers in one by one (the first one is the root): always start at the root, go left if smaller, right if bigger, and put it in the first empty place.\nIf you visit a BST in inorder (left → root → right), the numbers come out from small to big.\nFirst input n (at most 20), then n different whole numbers to put in the BST in order. Output the inorder, one number per line.",
+    "array": [],
+    "test_case": [
+      {
+        "input": "7\n45 20 60 10 30 50 70",
+        "output": "10\n20\n30\n45\n50\n60\n70",
+        "note": "The practice from class: a full tree"
+      },
+      {
+        "input": "6\n50 30 70 20 40 80",
+        "output": "20\n30\n40\n50\n70\n80",
+        "note": "The class example"
+      },
+      {
+        "input": "5\n5 4 3 2 1",
+        "output": "1\n2\n3\n4\n5",
+        "note": "Each one is smaller, so they all go left in one line"
+      }
+    ]
+  }
+}
