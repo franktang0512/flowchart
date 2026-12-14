@@ -75,6 +75,8 @@ const isArrowTool = (tool: string) => tool == 'straight' || tool == 'square';
 /** 目前這一題，例如 "114/3"（網址 ?w=114&h=3） */
 const urlParams = new URLSearchParams(window.location.search);
 const questionPath = `${urlParams.get('w')}/${urlParams.get('h')}`;
+/** 自由練習（空白的學習單，首頁有入口） */
+const FREE_PATH = 'free/1';
 
 let dialogSeq = 0;
 /** 存檔裡認得的變數型別 */
@@ -642,6 +644,8 @@ export function App() {
     // 從別題匯入、切換過來的作品
     const pending = takePendingImport();
     if (pending && pending.question == questionPath) applyWork(pending);
+    // 自由練習沒有題目：直接到第三步（宣告變數、畫流程圖）
+    if (questionPath == FREE_PATH) clickTab(2);
 
     // 記住滑鼠（手指）在畫布上的位置，點畫布新增積木時放在這裡；手指沒有「滑過」，按下時也要記
     const onMouseMove = (event: PointerEvent) => {

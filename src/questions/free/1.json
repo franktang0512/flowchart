@@ -1,0 +1,12 @@
+{
+  "title": "自由練習",
+  "question": "這裡沒有題目，可以自己練習：\n第三步：宣告變數、畫流程圖。\n第二步：自己填輸入（和想要的輸出）。\n第四步：執行看看。流程圖上面的「看程式」可以看變成程式的樣子。\n",
+  "array": [],
+  "test_case": [],
+  "en": {
+    "title": "Free practice",
+    "question": "There is no problem here. Practice on your own:\nStep 3: make variables and draw a flowchart.\nStep 2: write your own input (and the output you want).\nStep 4: run it. Click \"See code\" above the flowchart to see it as code.\n",
+    "array": [],
+    "test_case": []
+  }
+}

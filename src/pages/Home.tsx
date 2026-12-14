@@ -119,6 +119,11 @@ export function CourseList() {
             </div>
           </a>
         ))}
+        {/* 不用選題目：空白的學習單，自己宣告變數、畫流程圖 */}
+        <a className="home_card" href={link('?w=free&h=1')}>
+          <div className="home_card_title">{t('自由練習', 'Free practice')}</div>
+          <div className="home_card_desc">{t('沒有題目，直接宣告變數、畫流程圖', 'No problem: make variables and draw a flowchart')}</div>
+        </a>
       </div>
     </Shell>
   );

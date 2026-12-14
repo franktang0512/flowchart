@@ -234,6 +234,7 @@ npm run build      # 輸出到 dist/，整個資料夾放到任何靜態網站�
 | `?course=114` | 這門課的題目（依單元分組） |
 | `?w=114&h=3` | 學習單，載入 `src/questions/114/3.json` |
 | `?w=114&h=3&target=cpp` | 直接指定學習目標（`scratch`、`blockly`、`cpp`、`python`），學生就不用選 |
+| `?w=free&h=1` | 自由練習：沒有題目的空白學習單，打開就在第三步（宣告變數、畫流程圖），首頁也有入口 |
 | `?course=adv&target=cpp` | 題目清單也可以加 `target`，學生從清單點進每一題都是 C++ |
 | `?course=adv&target=cpp&lang=en` | 再加 `lang=en`：介面和題目用英文 |
 
